@@ -161,12 +161,12 @@ dialog.cddlg.helpdlg{max-width:min(760px,94vw);width:760px;padding:0;overflow:hi
 .helpdlg .hct{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;background:var(--paper);border-bottom:1px solid oklch(from var(--gold) calc(l + 0.009) max(0, calc(c - 0.042)) calc(h + 8.5))}
 .helpdlg pre{margin:0;padding:8px 10px;white-space:pre-wrap;word-break:break-all;font-size:12.5px;font-family:inherit}
 .helpdlg a{color:var(--diff)}
-header .langpick{display:inline-flex;align-items:center;gap:4px;margin-right:6px;color:var(--accent);cursor:pointer;vertical-align:middle;border-radius:6px;padding:3px 9px;border:1px solid oklch(from var(--accent) l c h / .35);background:oklch(from var(--paper) calc(l + 0.02) c h);line-height:1.4}
+header .langpick{display:inline-flex;align-items:center;gap:4px;margin-right:6px;color:var(--accent);cursor:pointer;vertical-align:middle;border-radius:6px;padding:3px 7px;line-height:1.4}
 header .langpick:hover{background:oklch(from var(--accent) l c h / .08)}
 header .langpick select{font:inherit;font-size:12.5px;border:none;background:transparent;color:var(--accent);cursor:pointer;padding:0;appearance:none;-webkit-appearance:none}
 header .langpick select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-header{position:relative}header .hlinks{position:absolute;top:14px;right:22px;font-size:12.5px;display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:60%}header .hlinks #appVer{margin-left:4px}body:has(#wsTabs) header .hlinks{top:54px}@media(max-width:760px){header .hlinks{position:static;justify-content:flex-start;max-width:none;margin-top:4px}}header .hlinks a{color:var(--accent);cursor:pointer;text-decoration:none;margin-right:6px;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border:1px solid oklch(from var(--accent) l c h / .35);border-radius:6px;background:oklch(from var(--paper) calc(l + 0.02) c h);line-height:1.4}
-.hlinks a:hover{background:oklch(from var(--accent) l c h / .08);border-color:var(--accent)}
+header{position:relative}header .hlinks{position:absolute;top:14px;right:22px;font-size:12.5px;display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:60%}header .hlinks #appVer{margin-left:4px}body:has(#wsTabs) header .hlinks{top:54px}@media(max-width:760px){header .hlinks{position:static;justify-content:flex-start;max-width:none;margin-top:4px}}header .hlinks a{color:var(--accent);cursor:pointer;text-decoration:none;margin-right:6px;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:6px;line-height:1.4}
+.hlinks a:hover{background:oklch(from var(--accent) l c h / .08)}
 .guide{display:flex;align-items:center;gap:12px;margin:10px 22px 0;padding:9px 14px;background:oklch(from var(--paper) calc(l + 0.037) max(0, calc(c + 0.006)) calc(h + 6.0));border:1px solid oklch(from var(--line) calc(l + 0.007) max(0, calc(c + 0.058)) calc(h + 3.8));border-left:4px solid oklch(from var(--ok) calc(l - 0.002) max(0, calc(c + 0.009)) calc(h - 5.6));border-radius:6px;font-size:14px;line-height:1.6}
 .guide .gstep{flex:none;font-weight:700;color:oklch(from var(--ok) calc(l - 0.002) max(0, calc(c + 0.009)) calc(h - 5.6));white-space:nowrap}.guide .gmsg{flex:1;min-width:0;color:oklch(from var(--bar) calc(l + 0.050) max(0, calc(c + 0.011)) calc(h + 2.6))}.guide .btn{flex:none}
 .guide .glink,.guide.off .glink{flex:none;font:inherit;font-size:12px;background:none;border:none;color:oklch(from var(--muted) calc(l + 0.005) max(0, calc(c + 0.008)) calc(h + 10.0));text-decoration:underline;cursor:pointer;padding:2px}
@@ -696,7 +696,7 @@ body.tx-washi,body.tx-washi header{background-color:oklch(from var(--paper) calc
  <div>
   <h1 class="t1">對勘室｜CollateDesk</h1>
   <div class="tagline" style="margin:2px 0 6px;color:oklch(from var(--accent) calc(l - 0.049) max(0, calc(c - 0.039)) calc(h + 15.6));font-size:15px;letter-spacing:.08em">字級書影對勘工作臺<span style="display:block;font-size:12px;letter-spacing:.02em;color:oklch(from var(--muted) calc(l + 0.031) max(0, calc(c + 0.014)) calc(h - 2.8));font-style:italic">Character-Level Textual Collation with Source Images</span><span id="appVer" style="color:oklch(from var(--muted) calc(l + 0.031) max(0, calc(c + 0.014)) calc(h - 2.8));display:block;margin-top:3px;font-size:12px;letter-spacing:.02em" title="資料只存在這個瀏覽器裡；請定期備份全部專案"></span></div>
-  <div class="hlinks"><a href="guide/" target="_blank" rel="noopener" title="圖解使用說明（中文・日本語・English）">📖 使用說明</a><a id="tourLink" title="逐步聚光介紹各功能（快速鍵 ?）">✨ 導覽</a><a data-help="steps" hidden>📘 操作步驟</a><a data-help="about" hidden>ℹ 關於對勘室</a><a data-help="cite" title="版本、授權、作者與引用格式">❝ 關於與引用</a><label class="langpick" title="語言／言語／Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><select id="langSel" aria-label="Language"><option value="zh">中</option><option value="ja">日</option><option value="en">英</option><option value="de">德</option><option value="fr">法</option></select></label></div>
+  <div class="hlinks"><a href="guide/" target="_blank" rel="noopener" title="圖解使用說明（中文・日本語・English）">📖 使用說明</a><a id="tourLink" title="逐步聚光介紹各功能（快速鍵 ?）">✨ 導覽</a><a data-help="steps" hidden>📘 操作步驟</a><a data-help="about">ℹ 關於</a><a data-help="cite">❝ 引用</a><label class="langpick" title="語言／言語／Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><select id="langSel" aria-label="Language"><option value="zh">中</option><option value="ja">日</option><option value="en">英</option><option value="de">德</option><option value="fr">法</option></select></label></div>
  </div>
 </header>
 
@@ -713,7 +713,7 @@ body.tx-washi,body.tx-washi header{background-color:oklch(from var(--paper) calc
  <button class="btn" id="expProj">匯出專案</button>
  <button class="btn" id="backupAllBtn" title="把所有專案（含頁圖、字框、校勘）存成一個備份檔；換電腦或換瀏覽器時用「匯入專案」還原">💾 備份全部專案</button>
  <span id="backupStat" hidden></span><span style="flex:1 1 0"></span>
- <button class="btn" id="memoListBtn" style="flex:none" title="考證札記：對照或切字時隨手寫下的筆記，依底本字序列出，可修改、匯出"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10l4 4V20.5H5z"/><path d="M15 3.5v4h4"/><path d="M8.5 12h7M8.5 15.5h5"/></svg>考證札記</button>
+ <button class="btn" id="memoListBtn" hidden style="flex:none" title="考證札記：對照或切字時隨手寫下的筆記，依底本字序列出，可修改、匯出"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10l4 4V20.5H5z"/><path d="M15 3.5v4h4"/><path d="M8.5 12h7M8.5 15.5h5"/></svg>考證札記</button>
  <button class="btn go" id="genVg" style="flex:none" title="直接打開異文分支圖（會先整理對照表）">🌿 分支圖</button>
  <button class="btn go" id="genCmp" style="flex:none" title="把所有版本依底本字序排成對照表">對照表 ▶</button>
 </div>
@@ -745,8 +745,8 @@ body.tx-washi,body.tx-washi header{background-color:oklch(from var(--paper) calc
  <div class="sbsave"><b id="curName">—</b>
  <div id="backupNag"></div>
  <button class="btn" id="linkFile" title="選一個電腦上的檔案（例如放在 Dropbox），之後每次修改都自動存進去；資料就不只在瀏覽器裡。只支援 Chrome、Edge。">🔗 自動存到電腦檔案</button>
- <span id="fileStat" style="font-size:12px;color:var(--gold);margin:0 4px">未連結</span>
- <span id="saveStat" style="font-size:12px;color:oklch(from var(--line) calc(l + 0.050) max(0, calc(c + 0.019)) calc(h + 70.9));margin:0 6px">自動儲存中…</span>
+ <div style="font-size:12px;color:var(--gold);margin:2px 4px" title="是否已設定「自動存到電腦檔案」"><span>電腦檔案：</span><span id="fileStat">未設定</span></div>
+ <div style="font-size:12px;color:oklch(from var(--line) calc(l + 0.050) max(0, calc(c + 0.019)) calc(h + 70.9));margin:2px 4px" title="資料存在這個瀏覽器裡的狀態"><span>瀏覽器：</span><span id="saveStat" style="font-size:12px;color:oklch(from var(--line) calc(l + 0.050) max(0, calc(c + 0.019)) calc(h + 70.9));margin:0">自動儲存中…</span></div>
  </div>
  <details class="sbg" data-g="layout" open><summary>版面切分</summary>
  <div class="lpanel">
@@ -1041,7 +1041,7 @@ function save(){clearTimeout(_saveT);_saveT=setTimeout(()=>{const st=document.ge
  writeFile();},400);}
 let fileHandle=null;const FS_OK=("showSaveFilePicker" in window);
 function fhKey(){return "fileHandle_"+(curProj||"default");}
-function setFileStat(t){const fs=document.getElementById("fileStat");if(fs)fs.textContent=t;}
+function setFileStat(t){const fs=document.getElementById("fileStat");if(fs)fs.textContent=(t==="未連結"?"未設定":t);}
 async function writeFile(){if(!fileHandle)return;try{const w=await fileHandle.createWritable();await w.write(JSON.stringify(state));await w.close();const fs=document.getElementById("fileStat");if(fs)fs.textContent="已存檔 → "+fileHandle.name;}catch(e){}}
 async function applyLoaded(s){if(s&&s.versions){state=s;state.sigs=(state.sigs&&state.sigs.length)?state.sigs:DEFAULT_SIGS.map(x=>[x[0],x[1]]);SIGS=state.sigs;SIGS.forEach(([sig])=>{if(!state.versions[sig])state.versions[sig]={pages:[],start:1};});if(typeof state.passage!=="string")state.passage="";state.passageVer=PASSAGE_VER;}}
 async function loadFromHandle(){try{const f=await fileHandle.getFile();const txt=await f.text();if(txt&&txt.trim())await applyLoaded(JSON.parse(txt));const fs=document.getElementById("fileStat");if(fs)fs.textContent="已連結 "+fileHandle.name;}catch(e){}}
@@ -1957,7 +1957,7 @@ document.addEventListener("keydown",e=>{
 document.getElementById("expProj").onclick=()=>{const blob=new Blob([JSON.stringify(state)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="對勘室專案.json";a.click();};
 document.getElementById("saveImgs").onclick=async()=>{let n=0;for(let vi=0;vi<SIGS.length;vi++){const s=SIGS[vi][0],v=state.versions[s];
   for(let pi=0;pi<v.pages.length;pi++){const a=document.createElement("a");a.href=v.pages[pi].img;a.download=`${vi+1}_${s}_p${pi+1}.png`;document.body.appendChild(a);a.click();a.remove();n++;await new Promise(r=>setTimeout(r,250));}}
-  alert(n?`已另存 ${n} 張原始頁圖 PNG 到下載資料夾。\n（這只是圖檔備份，不是存進度；存進度請用「🔗 自動存到電腦檔案」。）`:"尚無圖檔");};
+  alert(n?`已另存 ${n} 張原始頁圖 PNG 到下載資料夾。\n（這只是圖檔備份，不是存進度；存進度請用「自動存到電腦檔案」。）`:"尚無圖檔");};
 document.getElementById("impProj").onclick=()=>document.getElementById("fileProj").click();
 document.getElementById("fileProj").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const r=new FileReader();r.onload=async()=>{let s;try{s=JSON.parse(r.result);}catch(err){alert("匯入失敗：檔案不是有效的 JSON（"+err+"）");return;}
   if(s&&s.format==="collatedesk-backup"){await restoreBackup(s);return;}
@@ -2575,12 +2575,12 @@ function openHelp(tab){let d=document.getElementById("helpDlg");if(d)d.remove();
  const links=[["GitHub",a.github],["程式碼",a.repo],["網站",a.site],["ORCID",a.orcid],["個人網站",a.homepage],["Email",a.email&&("mailto:"+a.email)]].filter(x=>x[1]).map(([t,u])=>`<li>${t}：${link(u,u.replace(/^mailto:/,""))}</li>`).join("");
  d.innerHTML=`<div class="hdtabs"><button data-t="steps" hidden>操作步驟</button><button data-t="about">關於對勘室</button><button data-t="cite">引用與連結</button><span style="flex:1"></span><button data-t="x" title="關閉（Esc）">✕</button></div>
  <section data-p="steps"><h3>操作步驟</h3>${exGallery()}<ol class="hsteps">${(HL?HL.steps:HELP_STEPS).map(([t,x])=>`<li><b>${t}</b><span>${x}</span></li>`).join("")}</ol>
-  <p class="hnote">${HL?HL.tour:"想看各功能在畫面上的位置，可按側欄「查詢與說明」→「✨ 導覽」。"}</p></section>
+  <p class="hnote">${HL?HL.tour:"想看各功能在畫面上的位置，可按側欄「查詢與說明」→「導覽」。"}</p></section>
  <section data-p="about">${HL?HL.about+`<p class="hnote">v${APP_VERSION}・${esc(a.authorEn)}（${esc(a.author)}）</p></section><section data-p="aboutzh" hidden>`:""}<h3>對勘室｜CollateDesk</h3><p class="hsub">字級書影對勘工作臺 — <i>Character-Level Textual Collation with Source Images</i></p>
   <p>對勘室把多個版本（寫本、刻本、校注本）的書頁影像，依底本正文逐字對齊，讓研究者在同一列上直接比較每個字的字形，並把判斷寫成對照表與校勘記。</p>
   <p><b>它看的是影像，不是轉錄後的文字。</b>每一個字框就是一張單字切圖：異體、補刻、刻工換手，這些在編碼裡消失的訊息，都留在圖上。工具只負責把形放到眼前；異文、異體、要不要出校，判斷留給讀的人。</p>
   <h4>主要功能</h4><ul><li>書影自動切字（區塊→行→字），可逐框修正</li><li>依閱讀順序與錨點，把字框對齊到底本字序</li><li>逐字標注異文、異體、訛字、脫字、衍字與自訂類型</li><li>對照表、校勘記草稿、異文分支圖；匯出 Word、PDF、SVG</li><li>版本屬性（年代、類型、館藏地…）、續校下一段、完整備份</li></ul>
-  <h4>資料在哪裡</h4><p>所有專案、書影與校勘都只存在使用者自己的瀏覽器裡，不會上傳到任何伺服器。請定期「💾 備份全部專案」。對勘功能可離線使用；「查詢網站」按鈕需要連網。</p>
+  <h4>資料在哪裡</h4><p>所有專案、書影與校勘都只存在使用者自己的瀏覽器裡，不會上傳到任何伺服器。請定期「備份全部專案」。對勘功能可離線使用；「查詢網站」按鈕需要連網。</p>
   <h4>建議環境</h4><p>桌上型或筆記型電腦，Chrome 或 Edge，畫面寬度 1280px 以上。Safari、Firefox 可以使用，但不支援「自動存到電腦檔案」，且 Safari 可能在網站 7 天未使用後清除資料。</p>
   <p class="hnote">版本 ${APP_VERSION}・作者 ${esc(a.author)}（${esc(a.authorEn)}）</p></section>
  <section data-p="cite"><h3>引用對勘室</h3><p>在論文或報告中使用對勘室時，請引用你實際使用的版本（版本號在畫面右上角）。檢索日期會自動填今天。</p>
@@ -2588,7 +2588,7 @@ function openHelp(tab){let d=document.getElementById("helpDlg");if(d)d.remove();
   <h4>作者與連結</h4><ul>${links}</ul><p class="hnote">授權：${esc(a.license)}</p></section>`;
  document.body.appendChild(d);
  const show=t=>{d.querySelectorAll("section").forEach(s=>s.hidden=s.dataset.p!==t);d.querySelectorAll(".hdtabs [data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));};
- d.querySelector(".hdtabs").onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;if(t==="x"){d.close();return;}show(t);};
+ d.querySelector(".hdtabs").onclick=e=>{const tb=e.target.closest&&e.target.closest("[data-t]"),t=tb&&tb.dataset.t;if(!t)return;if(t==="x"){d.close();return;}show(t);};
  d.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(citeText(b.dataset.copy));b.textContent="✓ 已複製";setTimeout(()=>b.textContent="📋 複製",1500);}catch(e){}});
  d.addEventListener("close",()=>d.remove());show(tab&&tab!=="steps"?tab:"about");d.showModal();
  try{localStorage.setItem("bikan_seenHelp","1");}catch(e){}}
@@ -2596,6 +2596,7 @@ function openHelp(tab){let d=document.getElementById("helpDlg");if(d)d.remove();
 document.querySelectorAll("[data-help]").forEach(a=>a.onclick=e=>{e.preventDefault();openHelp(a.dataset.help);});
 const I18N_RAW=`字級書影對勘工作臺|字単位書影対勘ワークベンチ|∅|∅|∅
 📘 操作步驟|📘 操作手順|📘 Steps|📘 Anleitung|📘 Mode d'emploi
+ℹ 關於|ℹ 概要|ℹ About|ℹ Über|ℹ À propos
 ℹ 關於對勘室|ℹ 対勘室について|ℹ About|ℹ Über|ℹ À propos
 ❝ 關於與引用|❝ 概要と引用|❝ About & cite|❝ Info & Zitieren|❝ À propos et citer
 ❝ 引用|❝ 引用|❝ Cite|❝ Zitieren|❝ Citer
@@ -2738,6 +2739,9 @@ v0.9.0・資料只存在本機|v0.9.0・データはこの端末にのみ保存|
 專案檔與備份|プロジェクトファイルとバックアップ|Project files & backup|Projektdateien & Sicherung|Fichiers du projet et sauvegarde
 🔗 自動存到電腦檔案|🔗 PC のファイルに自動保存|🔗 Auto-save to a file on this computer|🔗 Automatisch in Datei speichern|🔗 Enregistrement auto. dans un fichier
 選一個電腦上的檔案（例如放在 Dropbox），之後每次修改都自動存進去；資料就不只在瀏覽器裡。只支援 Chrome、Edge。|PC 上のファイル（Dropbox 内など）を選ぶと、以後の変更が自動でそこに保存されます。ブラウザだけに頼らずにすみます。Chrome・Edge のみ対応。|Pick a file on your computer (e.g. in Dropbox); every change is then saved to it automatically, so your work is not only in the browser. Chrome and Edge only.|Wählen Sie eine Datei auf Ihrem Computer (z. B. in Dropbox); jede Änderung wird dann automatisch dorthin gespeichert, sodass Ihre Arbeit nicht nur im Browser liegt. Nur Chrome und Edge.|Choisissez un fichier sur votre ordinateur (p. ex. dans Dropbox) ; chaque modification y est alors enregistrée automatiquement, et votre travail ne reste pas seulement dans le navigateur. Chrome et Edge uniquement.
+未設定|未設定|Not set|Nicht eingerichtet|Non configuré
+電腦檔案：|PC のファイル：|File on this computer: |Datei auf dem Computer: |Fichier sur l’ordinateur : 
+瀏覽器：|ブラウザ：|Browser: |Browser: |Navigateur : 
 未連結|未接続|Not linked|Nicht verknüpft|Non relié
 已自動儲存 ✓|自動保存済み ✓|Saved ✓|Gespeichert ✓|Enregistré ✓
 已就緒（自動儲存開啟）|準備完了（自動保存オン）|Ready (auto-save on)|Bereit (automatisches Speichern an)|Prêt (enregistrement automatique activé)
@@ -2930,17 +2934,17 @@ const HELP_I18N={
  ["版本を設定する","上のタブが各版本です。「版本情報」で正式名・種別・年代・所蔵を入力するか、CSV から一括で取り込みます。足りない版本は「＋ 版本を追加」で。"],
  ["書影を貼る","版本タブを選び、Ctrl＋V でその版のページ画像を貼ります（ドラッグ＆ドロップや破線枠からのファイル選択も可）。1つの版本に複数ページを置けます。"],
  ["字を切り出す","サイドバー「レイアウト分割」→「ワンクリック 1→2→3」で本文ブロック・行・字枠を順に検出。ずれた枠は「字枠ツール」で追加・削除・移動・拡大縮小します。"],
- ["字順を揃える","この段の1字目の枠を選び「★ 段落の始点にする」。途中でずれたら、その枠を選んで「この枠＝N字目」（アンカー）を指定すると、以降は自動で順送りされます。"],
+ ["字順を揃える","この段の1字目の枠を選び「段落の始点にする」。途中でずれたら、その枠を選んで「この枠＝N字目」（アンカー）を指定すると、以降は自動で順送りされます。"],
  ["一字ずつ標記する","字枠をクリックして拡大鏡を開き、「実際の字」を入力し、種類（異文・異体字・訛字・脱字・衍字・不確定・独自の種類）を選びます。"],
  ["対照表を作る","「対照表を作成 ▶」：底本の字が行、各版本が列になり、各セルに字の画像と実際の字が入ります。「校勘記」列で下書きを直します。"],
- ["書き出す","対照表の「⬇ 書き出し」→ Word・PDF。「校勘記 ▾」→ 校勘記を書き出し。「🌿 分岐図」は SVG／PNG で保存できます。"],
- ["データを守る","データはこのブラウザにのみ保存されます。定期的に「💾 全プロジェクトをバックアップ」し、ファイルをクラウドなどに置いてください。別の端末やブラウザでは「プロジェクトを読み込み」でバックアップを選べば復元できます。"]],
- tour:"各機能が画面のどこにあるかは、サイドバー「検索とヘルプ」→「✨ ガイドツアー」で確認できます。",
+ ["書き出す","対照表の「書き出し」→ Word・PDF。「校勘記 ▾」→ 校勘記を書き出し。「分岐図」は SVG／PNG で保存できます。"],
+ ["データを守る","データはこのブラウザにのみ保存されます。定期的に「全プロジェクトをバックアップ」し、ファイルをクラウドなどに置いてください。別の端末やブラウザでは「プロジェクトを読み込み」でバックアップを選べば復元できます。"]],
+ tour:"各機能が画面のどこにあるかは、サイドバー「検索とヘルプ」→「ガイドツアー」で確認できます。",
  about:`<h3>対勘室｜CollateDesk</h3><p class="hsub">字単位書影対勘ワークベンチ — <i>Character-Level Textual Collation with Source Images</i></p>
  <p>対勘室は、複数の版本（写本・刊本・校注本）のページ画像を底本の本文に一字ずつ揃え、各字の字形を同じ行で直接見比べ、判断を対照表と校勘記にまとめるためのツールです。</p>
  <p><b>見るのは画像であって、翻字したテキストではありません。</b>一つ一つの字枠がそのまま一字の切り出し画像です。異体、補刻、刻工の交替といった、符号化で失われる情報は画像に残ります。ツールは字形を目の前に並べるだけで、異文か異体か、出校するかどうかの判断は読む人に委ねます。</p>
  <h4>主な機能</h4><ul><li>書影の自動字切り（ブロック→行→字）、枠ごとの修正</li><li>読み順とアンカーによる底本字順への対応づけ</li><li>異文・異体字・訛字・脱字・衍字・独自の種類の標記</li><li>対照表、校勘記の下書き、異文分岐図。Word・PDF・SVG に書き出し</li><li>版本情報（年代・種別・所蔵…）、次の段へ続ける、完全バックアップ</li></ul>
- <h4>データの保存場所</h4><p>プロジェクト・書影・校勘はすべて利用者自身のブラウザに保存され、どのサーバーにも送信されません。定期的に「💾 全プロジェクトをバックアップ」してください。対勘機能はオフラインで使えます。検索サイトのボタンはネット接続が必要です。</p>
+ <h4>データの保存場所</h4><p>プロジェクト・書影・校勘はすべて利用者自身のブラウザに保存され、どのサーバーにも送信されません。定期的に「全プロジェクトをバックアップ」してください。対勘機能はオフラインで使えます。検索サイトのボタンはネット接続が必要です。</p>
  <h4>推奨環境</h4><p>デスクトップまたはノートパソコン、Chrome か Edge、画面幅 1280px 以上。Safari・Firefox でも使えますが「自動保存ファイルに接続」は使えず、Safari はサイトを 7 日間使わないとデータを消すことがあります。</p>`},
  en:{steps:[
  ["Create a project","Top bar \"Project\" → \"＋ New project\". One project per text and section works best; name it e.g. \"Title · fascicle · section\"."],
@@ -2948,12 +2952,12 @@ const HELP_I18N={
  ["Set up versions","The tabs at the top are the versions. Use \"Version info\" to enter full name, type, date and holding, or import them from CSV. Add missing ones with \"＋ Add version\"."],
  ["Paste page images","Pick a version tab and press Ctrl+V to paste that version's page image (or drag & drop, or click the dashed area). A version can have many pages."],
  ["Cut characters","Sidebar \"Layout\" → \"One click 1→2→3\" finds the text block, lines and character boxes in turn. Fix stray boxes with \"Box tools\": add, delete, move, resize."],
- ["Align to the text","Select the box of this section's first character and press \"★ Set as section start\". Where things drift, select a box and pin it to character N (anchor); the rest follow."],
+ ["Align to the text","Select the box of this section's first character and press \"Set as section start\". Where things drift, select a box and pin it to character N (anchor); the rest follow."],
  ["Mark each character","Click a box to open the magnifier, enter the actual character and choose a type: variant reading, variant form, error, omission, addition, uncertain, or a custom type."],
  ["Build the table","\"Build table ▶\": base characters as rows, versions as columns, each cell a glyph image plus the actual character. Edit the drafts in the notes column."],
- ["Export","Table toolbar \"⬇ Export\" → Word, PDF; \"Notes ▾\" → export notes. \"🌿 Branch graph\" saves SVG / PNG."],
- ["Keep your data safe","Data lives only in this browser. Regularly use \"💾 Back up all projects\" and keep the file in cloud storage; on another computer or browser, \"Import project\" restores it."]],
- tour:"To see where each feature sits on screen, use sidebar \"Search & help\" → \"✨ Tour\".",
+ ["Export","Table toolbar \"Export\" → Word, PDF; \"Notes ▾\" → export notes. \"Branch graph\" saves SVG / PNG."],
+ ["Keep your data safe","Data lives only in this browser. Regularly use \"Back up all projects\" and keep the file in cloud storage; on another computer or browser, \"Import project\" restores it."]],
+ tour:"To see where each feature sits on screen, use sidebar \"Search & help\" → \"Tour\".",
  about:`<h3>CollateDesk (對勘室)</h3><p class="hsub"><i>Character-Level Textual Collation with Source Images</i></p>
  <p>CollateDesk aligns page images of several versions (manuscripts, woodblock prints, critical editions) to a base text character by character, so you can compare each glyph side by side on one row and record your judgements as a comparison table and collation notes.</p>
  <p><b>It works on images, not transcriptions.</b> Every box is a cut-out of a single character: variant forms, recut blocks, a change of carver — what encoding throws away stays visible in the image. The tool only puts the forms in front of you; whether a difference is a variant reading or a variant form, and whether to report it, is left to the reader.</p>
@@ -2966,12 +2970,12 @@ const HELP_I18N={
  ["Versionen einrichten","Die Reiter oben sind die Versionen. Mit „Versionsangaben“ vollen Namen, Typ, Datierung und Standort eintragen oder aus CSV importieren. Fehlende mit „＋ Version hinzufügen“ ergänzen."],
  ["Seitenbilder einfügen","Einen Versionsreiter wählen und mit Strg+V das Seitenbild dieser Version einfügen (oder ziehen bzw. in den gestrichelten Bereich klicken). Eine Version kann viele Seiten haben."],
  ["Zeichen schneiden","Seitenleiste „Seitenaufbau“ → „Ein Klick 1→2→3“ findet nacheinander Textblock, Zeilen und Zeichenrahmen. Einzelne Rahmen mit den „Rahmenwerkzeugen“ korrigieren: hinzufügen, löschen, verschieben, skalieren."],
- ["Am Text ausrichten","Den Rahmen des ersten Zeichens dieses Abschnitts wählen und „★ Als Abschnittsbeginn setzen“ drücken. Wo es sich verschiebt, einen Rahmen wählen und an Zeichen N anheften (Anker); die übrigen folgen."],
+ ["Am Text ausrichten","Den Rahmen des ersten Zeichens dieses Abschnitts wählen und „Als Abschnittsbeginn setzen“ drücken. Wo es sich verschiebt, einen Rahmen wählen und an Zeichen N anheften (Anker); die übrigen folgen."],
  ["Jedes Zeichen markieren","Rahmen anklicken, um die Lupe zu öffnen, das tatsächliche Zeichen eingeben und einen Typ wählen: Variante, Schreibvariante, Fehler, Auslassung, Zusatz, unsicher oder einen eigenen Typ."],
  ["Tabelle erstellen","„Tabelle ▶“: Grundtextzeichen als Zeilen, Versionen als Spalten, jede Zelle ein Glyphenbild mit dem tatsächlichen Zeichen. Die Entwürfe in der Apparatspalte bearbeiten."],
- ["Exportieren","Tabellenleiste „⬇ Export“ → Word, PDF; „Apparat ▾“ → Apparat exportieren. Das „🌿 Verzweigungsdiagramm“ lässt sich als SVG / PNG speichern."],
- ["Daten sichern","Die Daten liegen nur in diesem Browser. Regelmäßig „💾 Alle Projekte sichern“ nutzen und die Datei in einem Cloudspeicher ablegen; auf einem anderen Computer oder Browser stellt „Projekt importieren“ sie wieder her."]],
- tour:"Wo jede Funktion auf dem Bildschirm liegt, zeigt Seitenleiste „Suche & Hilfe“ → „✨ Rundgang“.",
+ ["Exportieren","Tabellenleiste „Export“ → Word, PDF; „Apparat ▾“ → Apparat exportieren. Das „Verzweigungsdiagramm“ lässt sich als SVG / PNG speichern."],
+ ["Daten sichern","Die Daten liegen nur in diesem Browser. Regelmäßig „Alle Projekte sichern“ nutzen und die Datei in einem Cloudspeicher ablegen; auf einem anderen Computer oder Browser stellt „Projekt importieren“ sie wieder her."]],
+ tour:"Wo jede Funktion auf dem Bildschirm liegt, zeigt Seitenleiste „Suche & Hilfe“ → „Rundgang“.",
  about:`<h3>CollateDesk (對勘室)</h3><p class="hsub"><i>Character-Level Textual Collation with Source Images</i></p>
  <p>CollateDesk richtet Seitenbilder mehrerer Versionen (Handschriften, Blockdrucke, kritische Ausgaben) Zeichen für Zeichen an einem Grundtext aus, sodass sich jede Glyphe in einer Zeile nebeneinander vergleichen lässt und Ihre Entscheidungen als Vergleichstabelle und Apparat festgehalten werden.</p>
  <p><b>Es arbeitet mit Bildern, nicht mit Transkriptionen.</b> Jeder Rahmen ist der Ausschnitt eines einzelnen Zeichens: Schreibvarianten, nachgeschnittene Druckstöcke, ein Wechsel des Schneiders – was bei der Kodierung verloren geht, bleibt im Bild sichtbar. Das Werkzeug legt nur die Formen vor; ob ein Unterschied eine Lesart oder eine Schreibvariante ist und ob er verzeichnet wird, entscheiden Sie.</p>
@@ -2984,12 +2988,12 @@ const HELP_I18N={
  ["Définir les versions","Les onglets du haut sont les versions. Dans « Fiche des versions », saisissez nom complet, type, date et lieu de conservation, ou importez-les depuis un CSV. Ajoutez celles qui manquent avec « ＋ Ajouter une version »."],
  ["Coller les images de page","Choisissez un onglet de version et appuyez sur Ctrl+V pour coller l'image de page de cette version (ou glissez-déposez, ou cliquez dans la zone en pointillés). Une version peut avoir plusieurs pages."],
  ["Découper les caractères","Barre latérale « Mise en page » → « Un clic 1→2→3 » trouve successivement le bloc de texte, les lignes et les cadres de caractères. Corrigez les cadres isolés avec les « Outils de cadre » : ajouter, supprimer, déplacer, redimensionner."],
- ["Aligner sur le texte","Sélectionnez le cadre du premier caractère de la section et appuyez sur « ★ Définir comme début de section ». Là où cela dérive, sélectionnez un cadre et épinglez-le au caractère N (ancre) ; le reste suit."],
+ ["Aligner sur le texte","Sélectionnez le cadre du premier caractère de la section et appuyez sur « Définir comme début de section ». Là où cela dérive, sélectionnez un cadre et épinglez-le au caractère N (ancre) ; le reste suit."],
  ["Marquer chaque caractère","Cliquez sur un cadre pour ouvrir la loupe, saisissez le caractère réel et choisissez un type : variante, forme variante, faute, omission, ajout, incertain, ou un type personnalisé."],
  ["Créer le tableau","« Tableau ▶ » : caractères du texte de base en lignes, versions en colonnes, chaque cellule une image du glyphe avec le caractère réel. Modifiez les brouillons dans la colonne de l'apparat."],
- ["Exporter","Barre du tableau « ⬇ Exporter » → Word, PDF ; « Apparat ▾ » → exporter l'apparat. Le « 🌿 Graphe des branches » s'enregistre en SVG / PNG."],
- ["Protéger vos données","Les données ne vivent que dans ce navigateur. Utilisez régulièrement « 💾 Sauvegarder tous les projets » et gardez le fichier dans un stockage en ligne ; sur un autre ordinateur ou navigateur, « Importer un projet » le restaure."]],
- tour:"Pour voir où se trouve chaque fonction à l'écran, utilisez dans la barre latérale « Recherche et aide » → « ✨ Visite guidée ».",
+ ["Exporter","Barre du tableau « Exporter » → Word, PDF ; « Apparat ▾ » → exporter l'apparat. Le « Graphe des branches » s'enregistre en SVG / PNG."],
+ ["Protéger vos données","Les données ne vivent que dans ce navigateur. Utilisez régulièrement « Sauvegarder tous les projets » et gardez le fichier dans un stockage en ligne ; sur un autre ordinateur ou navigateur, « Importer un projet » le restaure."]],
+ tour:"Pour voir où se trouve chaque fonction à l'écran, utilisez dans la barre latérale « Recherche et aide » → « Visite guidée ».",
  about:`<h3>CollateDesk (對勘室)</h3><p class="hsub"><i>Character-Level Textual Collation with Source Images</i></p>
  <p>CollateDesk aligne caractère par caractère sur un texte de base les images de page de plusieurs versions (manuscrits, xylographies, éditions critiques), afin de comparer chaque glyphe côte à côte sur une même ligne et de consigner vos choix dans un tableau comparatif et un apparat.</p>
  <p><b>Il travaille sur les images, non sur des transcriptions.</b> Chaque cadre est la découpe d'un seul caractère : formes variantes, planches regravées, changement de graveur — ce que l'encodage efface reste visible dans l'image. L'outil se contente de mettre les formes sous vos yeux ; décider si une différence est une variante ou une forme variante, et s'il faut la relever, revient au lecteur.</p>
@@ -3207,7 +3211,7 @@ document.getElementById("delProjBtn").onclick=deleteProject;
 document.getElementById("linkFile").onclick=linkFile;
 if(!FS_OK)document.getElementById("linkFile").style.display="none";
 (async function(){await loadState();try{await idbDel("proj_null");}catch(e){}refreshAll();await tryRestoreHandle();refreshAll();try{updateBackupStat();}catch(e){}try{updateGuide();if(!localStorage.getItem("bikan_seenHelp")&&!Object.values(state.versions||{}).some(v=>v.pages&&v.pages.length))setTimeout(openWelcome,500);}catch(e){}
- const st=document.getElementById("saveStat");if(st)st.textContent="已就緒（自動儲存開啟）";deepLink();})();
+ const st=document.getElementById("saveStat");if(st)st.textContent="已自動儲存 ✓";deepLink();})();
 
 const VER_INFO={
  "剛":{sys:"日本古寫經",full:"金剛寺一切經",date:"平安末～鎌倉初（12–13 世紀）"},
@@ -4189,7 +4193,7 @@ function hoDlg(){let d=document.getElementById("hoDlg");
 {const hb=document.getElementById("hoBtn");if(hb)hb.onclick=hoDlg;}
 
 /* ---------- 功能導覽（聚光逐步說明） ----------
- * 按工具列「✨ 導覽」或鍵盤 ? 開始；← → 換步（↑ ↓ 也可以）、Esc 結束、點暗處＝下一步。
+ * 按工具列「導覽」或鍵盤 ? 開始；← → 換步（↑ ↓ 也可以）、Esc 結束、點暗處＝下一步。
  * 步驟只是下面這個陣列，改文字、增刪、調順序都在這裡：
  *   el    = 要聚光的元素（CSS 選擇器；null＝置中卡片、不聚光）
  *   title / text = 卡片標題與說明（text 可含 <b>）
