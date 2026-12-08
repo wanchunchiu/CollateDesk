@@ -965,7 +965,7 @@ body.tx-washi,body.tx-washi header{background-color:oklch(from var(--paper) calc
   <button class="btn" id="vgAnAll" title="結束動畫，顯示整張圖">全圖</button>
   <input id="vgAnScrub" type="range" min="0" max="1" step="0.01" value="0" title="拖曳可前後捲動（Shift+←／→ 逐字）">
   <select id="vgAnView" title="動畫時畫面怎麼跟：分列＝換列時捲到那一列；分列・置中＝正在生長的那一列始終在畫面上下正中；單列捲動＝整段排成一條，畫面不動、圖往左流"><option value="rows">分列</option><option value="center">分列・生長列置中</option><option value="scroll">單列捲動</option></select>
-  <label class="sp">速度 <input id="vgAnSpeed" type="range" min="0.3" max="64" step="0.1" value="1.6"><span id="vgAnSpeedV">1.6 字／秒</span></label>
+  <label class="sp">速度 <input id="vgAnSpeed" type="range" min="0.3" max="64" step="0.1" value="16"><span id="vgAnSpeedV">16.0 字／秒</span></label>
   <div id="vgAnRead"></div>
  </div>
  <div class="vgnote">每條線是一個版本：各版相同的字合成一股，有異文的地方分岔。字越大，表示走這一條的版本越多；紅字是和底本不同的讀法，「脫」表示這幾本沒有這個字。游標移到版本上可以單獨突顯那一條；點版本可以加入或移出比較，左邊的系別鈕可以只比同一系；點分岔的字可以看各版原圖。下方「▶ 動畫」從第一字逐字展開（空白鍵播放／暫停，Shift＋←→ 逐字，拖曳進度條可前後捲動），「全圖」回到整張；畫面跟法可選：分列（換列時捲到那一列）、分列・生長列置中、單列捲動（整段一條，畫面不動、圖往左流）。</div>
@@ -3133,7 +3133,7 @@ function vgGallery(){let ov=document.getElementById("vgGal");if(!ov){ov=document
  *   #open=gallery        版本總覽：各版第一頁書影＋系統＋大約時代（年代表在 VER_INFO）
  *   #open=vg             打開分支圖（看全段）
  *   #open=vg&anim=1      打開分支圖並自動播放動畫
- *   &view=rows|center|scroll  動畫畫面跟法；&speed=1.6 字／秒；&a=0&b=40 只看底本第 a～b 字（0 起算）
+ *   &view=rows|center|scroll  動畫畫面跟法；&speed=16 字／秒；&a=0&b=40 只看底本第 a～b 字（0 起算）
  *   &bare=1              只留分支圖畫面：米色底、整張縮放到畫面放得下、右下角小控制列（播放／重播／速度）
  *   &fit=1               動畫播完後定格整張圖、縮放到畫面放得下
  *   分支圖開著時：＋／－ 縮放、0 整張放進畫面、Ctrl＋滾輪縮放
