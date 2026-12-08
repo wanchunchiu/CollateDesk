@@ -77,6 +77,7 @@ table.mx td.tlack{background:repeating-linear-gradient(45deg,oklch(from var(--pa
 .exw button{font-size:10px;border:none;background:none;color:oklch(from var(--muted) calc(l - 0.062) max(0, calc(c + 0.057)) calc(h + 0.3));cursor:pointer;padding:0 2px}
 .lackmark{font-size:15px;color:oklch(from var(--diff) calc(l + 0.044) max(0, calc(c - 0.090)) calc(h + 0.0));font-weight:700;padding:8px 0 4px;text-align:center}
 .refin{width:42px;font-size:24px;text-align:center;border:none;background:transparent;color:var(--accent);font-family:inherit}
+.memocell{min-width:150px;vertical-align:middle}.memocell textarea{width:100%;min-width:140px;box-sizing:border-box;font:inherit;font-size:13px;line-height:1.45;padding:3px 6px;border:1px solid var(--line);border-radius:4px;background:oklch(from var(--paper) calc(l + 0.02) c h);color:var(--ink);resize:vertical}.memocell textarea:placeholder-shown{opacity:.55}
 .memob{cursor:pointer;display:inline-flex;vertical-align:-3px;margin-left:2px;color:oklch(from var(--muted) l c h / .45)}.memob:hover{color:var(--accent)}.memob.has{color:var(--accent)}
 #magMemo.has{background:var(--accent);color:var(--paper)}
 dialog.memodlg{width:min(560px,94vw)}dialog.memodlg textarea{width:100%;min-height:150px;font:inherit;font-size:15px;line-height:1.7;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);box-sizing:border-box;resize:vertical}
@@ -890,6 +891,7 @@ body.tx-washi,body.tx-washi header{background-color:oklch(from var(--paper) calc
    <label style="font-size:13px"><input type="checkbox" id="appColChk" checked>大正校勘欄</label>
    <label style="font-size:13px"><input type="checkbox" id="readColChk" checked>音讀欄</label>
    <label style="font-size:13px"><input type="checkbox" id="noteColChk" checked>校勘記欄</label>
+   <label style="font-size:13px" title="每個字的考證札記，可直接在表內寫"><input type="checkbox" id="memoColChk" checked>札記欄</label>
    <label style="font-size:13px" title="衍字（多出來的字）另起一列，排在它前一個底本字的下面"><input type="checkbox" id="exRowChk" checked>衍字列</label>
    <label style="font-size:13px" title="在版本欄右邊加一欄直式分支圖，和每一列對齊"><input type="checkbox" id="brColChk" checked>分支欄</label>
    <select id="brOutSel" title="分支圖要畫哪些異文：全部，或只畫有出校的條目（不出校的視同底本）" style="font-family:inherit;font-size:13px;border-radius:4px;padding:2px"><option value="all">分支：顯示全部</option><option value="out">分支：不顯示不出校</option></select>
@@ -1958,7 +1960,7 @@ document.getElementById("fileProj").onchange=e=>{const f=e.target.files[0];e.tar
 async function cropToURL(sig,o,cell){const v=state.versions[sig];const pg=v.pages[o.pi];const b=pg.boxes[o.bi];const im=await getImg(pg.img);
  const cv=document.createElement("canvas");cv.width=cell;cv.height=cell;const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cell,cell);
  const s=Math.min(cell/b.w,cell/b.h);const dw=b.w*s,dh=b.h*s;cx.drawImage(im,b.x,b.y,b.w,b.h,(cell-dw)/2,(cell-dh)/2,dw,dh);return cv.toDataURL();}
-let cmpFull=false,showAppCol=true,showReadCol=true,showNoteCol=true,showExRow=true;
+let cmpFull=false,showAppCol=true,showReadCol=true,showNoteCol=true,showMemoCol=true,showExRow=true;
 function visSigs(){return SIGS.filter(([s])=>!(state.hiddenSigs&&state.hiddenSigs[s]));}
 let _cov=null;
 let _ext={};
@@ -2004,11 +2006,11 @@ function rebaseRepair(){if(state._rebaseFix)return;state._rebaseFix=1;const char
  (state.taishoApp||[]).forEach(e=>{if((e.len||1)!==1)return;const cur=chars[e.r];if(!cur||cur===e.base)return;
   if(SIGS.some(([s])=>{const t=getTrans(s,e.r);return t&&t.c===cur&&t.t!=='var'&&t.t!=='word';}))rebaseChar(e.r,e.base,cur);});save();}
 
-const EXN={br:"分支",app:"大正校勘",read:"音讀",note:"校勘記（可改）"};
-function exOrder(){const d=["br","app","read","note"];let o=(state.exOrder||[]).filter(k=>d.includes(k));d.forEach(k=>{if(!o.includes(k))o.push(k);});return o;}
-function exShown(k){return k==="br"?showBrCol:k==="app"?showAppCol:k==="read"?showReadCol:showNoteCol;}
-function exSet(k,on){if(k==="br")showBrCol=on;else if(k==="app")showAppCol=on;else if(k==="read")showReadCol=on;else showNoteCol=on;
- const id={br:"brColChk",app:"appColChk",read:"readColChk",note:"noteColChk"}[k];const c=document.getElementById(id);if(c)c.checked=on;
+const EXN={br:"分支",app:"大正校勘",read:"音讀",note:"校勘記（可改）",memo:"考證札記"};
+function exOrder(){const d=["br","app","read","note","memo"];let o=(state.exOrder||[]).filter(k=>d.includes(k));d.forEach(k=>{if(!o.includes(k))o.push(k);});return o;}
+function exShown(k){return k==="br"?showBrCol:k==="app"?showAppCol:k==="read"?showReadCol:k==="memo"?showMemoCol:showNoteCol;}
+function exSet(k,on){if(k==="br")showBrCol=on;else if(k==="app")showAppCol=on;else if(k==="read")showReadCol=on;else if(k==="memo")showMemoCol=on;else showNoteCol=on;
+ const id={br:"brColChk",app:"appColChk",read:"readColChk",note:"noteColChk",memo:"memoColChk"}[k];const c=document.getElementById(id);if(c)c.checked=on;
  state.exHidden=state.exHidden||{};if(on)delete state.exHidden[k];else state.exHidden[k]=true;save();}
 function exMove(k,d){const o=exOrder(),i=o.indexOf(k),j=i+d;if(i<0||j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];state.exOrder=o;save();renderCompare();}
 let _colRO=null,_colT=null;
@@ -2038,7 +2040,7 @@ async function renderCompare(){const cell=+document.getElementById("cellW").valu
  state.readings=state.readings||{};state.notes=state.notes||{};
  rowOnMigrate();_outCache=null;
  {const vc=document.getElementById("varNoteChk");if(vc)vc.checked=!!state.varCollate;const bo=document.getElementById("brOutSel");if(bo)bo.value=state.brOutOnly?"out":"all";}
- let h='<table class="mx"><thead><tr><th><div class="thr">#</div></th><th><div class="thr">文</div></th>';vs.forEach(([s,nm])=>{const vi=SIGS.findIndex(x=>x[0]===s);h+=`<th data-sig="${s}" style="cursor:pointer" title="${vi+1} ${s}（${nm}）${(()=>{const i=verInfo(s);const t=[i.type,i.date,i.holding].filter(Boolean).join("・");return t?"\n"+esc(t):"";})()}\n點開此版全頁原圖"><div class="thr" data-ck="v:${s}"><span class="grip" draggable="true" data-dk="v:${s}" title="拖曳可調換順序">⋮⋮</span>${vi+1} ${s}${cmpFull?'<br>'+nm:''}</div><button class="thx" data-hide="${s}" title="收起「${s}」這一欄（可從「版本欄▾」叫回來）">－</button></th>`;});const EXH={br:'<th class="brth" title="直式異文分支圖：每條線是一個版本，異文處往左右分岔。點分岔的字看各版原圖">',app:'<th>',read:'<th>',note:'<th>'};
+ let h='<table class="mx"><thead><tr><th><div class="thr">#</div></th><th><div class="thr">文</div></th>';vs.forEach(([s,nm])=>{const vi=SIGS.findIndex(x=>x[0]===s);h+=`<th data-sig="${s}" style="cursor:pointer" title="${vi+1} ${s}（${nm}）${(()=>{const i=verInfo(s);const t=[i.type,i.date,i.holding].filter(Boolean).join("・");return t?"\n"+esc(t):"";})()}\n點開此版全頁原圖"><div class="thr" data-ck="v:${s}"><span class="grip" draggable="true" data-dk="v:${s}" title="拖曳可調換順序">⋮⋮</span>${vi+1} ${s}${cmpFull?'<br>'+nm:''}</div><button class="thx" data-hide="${s}" title="收起「${s}」這一欄（可從「版本欄▾」叫回來）">－</button></th>`;});const EXH={br:'<th class="brth" title="直式異文分支圖：每條線是一個版本，異文處往左右分岔。點分岔的字看各版原圖">',app:'<th>',read:'<th>',note:'<th>',memo:'<th>'};
  const exK=exOrder().filter(k=>exShown(k));
  h+=exK.map(k=>EXH[k]+`<div class="thr" data-ck="x:${k}"><span class="grip" draggable="true" data-dk="x:${k}" title="拖曳可調換順序">⋮⋮</span>${EXN[k]}</div><button class="thx" data-hidex="${k}" title="收起這一欄（可從「欄位▾」叫回來）">－</button></th>`).join('')+'</tr></thead><tbody>';
  for(let r=0;r<chars.length;r++){const isv=VARIANTS[chars[r]]?" varr":"";
@@ -2051,6 +2053,7 @@ async function renderCompare(){const cell=+document.getElementById("cellW").valu
   ec.read=`<td class="readcell"><input class="readin" data-r="${r}" value="${state.readings[r]||''}" placeholder="音"></td>`;
   if(exK.includes('note')){const st=rowSet(r),off=st===false,nv=noteText(r);const can=off||!!draftFor(r,true)||(state.notes&&state.notes[r]!==undefined);const out=!!(nv&&String(nv).trim());
    const pv=out?nv:(can?noteGhost(r):'');ec.note=`<td class="notecell${can&&!out?' off':''}"><div style="display:flex;gap:3px;align-items:center"><input class="notein" data-r="${r}" value="${(pv||'').replace(/"/g,'&quot;')}" placeholder="「字」版本…；「字」版本…" ${can&&!out?'disabled title="不出校（淡色＝不列入校勘記）"':''} style="flex:1">${can?`<button class="nout${out?' on':''}" data-r="${r}" title="${out?'此條出校。點一下改為不出校（校勘記、Word、匯出都不列）':'此條不出校。點一下改為出校'}">${out?'出校':'不出校'}</button>`:''}<button class="ntr" data-r="${r}" title="重生成此列草稿（捨棄手動修改）">↻</button></div></td>`;}
+  ec.memo=`<td class="memocell"><textarea class="memoin" data-r="${r}" rows="2" placeholder="札記">${esc(memoGet(r))}</textarea></td>`;
   h+=exK.map(k=>ec[k]).join('')+'</tr>';
   if(showExRow&&vs.some(([s])=>_ext[s]&&_ext[s][r])){h+=`<tr class="exrow" data-xr="${r}"><td class="r" title="衍字列：不佔底本字序">衍</td><td class="ref exref" title="第${r+1}字「${chars[r]}」之下">${chars[r]}下</td>`;
    for(const [s] of vs)h+=`<td data-xcell="${s}_${r}" style="width:${cell}px"></td>`;
@@ -2062,6 +2065,7 @@ async function renderCompare(){const cell=+document.getElementById("cellW").valu
  body.querySelectorAll("button.thx[data-hide]").forEach(b=>b.onclick=e=>{e.stopPropagation();state.hiddenSigs=state.hiddenSigs||{};state.hiddenSigs[b.dataset.hide]=true;save();reCmp();});
  {const nh=SIGS.filter(([x])=>state.hiddenSigs&&state.hiddenSigs[x]).length;const cb=document.getElementById("colSelBtn");if(cb)cb.textContent=nh?`欄位▾（收起 ${nh}）`:"欄位▾";}
  body.querySelectorAll('input.refin').forEach(inp=>{inp.onchange=()=>setBaseChar(+inp.dataset.r,inp.value);inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)inp.blur();};});
+ body.querySelectorAll('textarea.memoin').forEach(t=>t.oninput=()=>memoSet(+t.dataset.r,t.value));
  body.querySelectorAll('span.memob').forEach(m=>m.onclick=e=>{e.stopPropagation();openMemo(+m.dataset.r);});
  body.querySelectorAll('span.zib').forEach(z=>z.onclick=()=>{const c=z.dataset.c;if(c)window.open('https://zi.tools/zi/'+encodeURIComponent(c),'_blank');});
  body.querySelectorAll('input.readin').forEach(inp=>{inp.oninput=()=>{state.readings=state.readings||{};if(inp.value)state.readings[+inp.dataset.r]=inp.value;else delete state.readings[+inp.dataset.r];save();};});
@@ -2128,16 +2132,20 @@ let cpDrag=null,cpShowBox=true;
 async function showPane(sig,o){const pane=document.getElementById("cpane");pane.style.width="46%";const pg=state.versions[sig].pages[o.pi];
  const pw=(pane.clientWidth||window.innerWidth*0.46)-24;const sc=Math.min(1.4,pw/pg.w);
  pane.innerHTML=paneHead(sig+" · 第"+(o.pi+1)+"頁原圖")+
-  `<div style="padding:4px 10px;display:flex;gap:8px;align-items:center"><button class="btn" id="cpBoxTgl">${cpShowBox?'隱藏框':'顯示框'}</button><span style="color:#caa;font-size:12px">綠框可拖移、拉角調大小（即時改裁切）</span></div>`+
+  `<div style="padding:4px 10px;display:flex;gap:8px;align-items:center"><button class="btn" id="cpBoxTgl">${cpShowBox?'隱藏框':'顯示框'}</button><span style="color:#caa;font-size:12px">藍框可拖移、拉四角調大小（即時改裁切）</span></div>`+
   `<div style="padding:0 10px 10px"><svg id="cpSvg" width="${pg.w*sc}" height="${pg.h*sc}" viewBox="0 0 ${pg.w} ${pg.h}" style="touch-action:none"><image href="${pg.img}" width="${pg.w}" height="${pg.h}"/></svg></div>`;
  document.getElementById("cpBoxTgl").onclick=()=>{cpShowBox=!cpShowBox;showPane(sig,o);};
  drawPaneBox(sig,o,sc);}
 function drawPaneBox(sig,o,sc){const svg=document.getElementById("cpSvg");if(!svg)return;const pg=state.versions[sig].pages[o.pi];const b=pg.boxes[o.bi];if(!b)return;
- [...svg.querySelectorAll('rect')].forEach(x=>x.remove());
+ [...svg.querySelectorAll('rect,path')].forEach(x=>x.remove());
  if(!cpShowBox){svg.onpointerdown=null;return;}
  const mk=a=>{const e=document.createElementNS(svg.namespaceURI,'rect');for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;};
- const r=mk({x:b.x,y:b.y,width:b.w,height:b.h,fill:'rgba(20,160,90,.16)',stroke:'#0a7a55','stroke-width':3,'vector-effect':'non-scaling-stroke'});r.dataset.body='1';
- const hs=16/sc;[['tl',b.x,b.y],['tr',b.x+b.w,b.y],['bl',b.x,b.y+b.h],['br',b.x+b.w,b.y+b.h]].forEach(a=>{const h=mk({x:a[1]-hs/2,y:a[2]-hs/2,width:hs,height:hs,rx:2,fill:'#0a7a55',stroke:'#fff','stroke-width':1});h.dataset.c=a[0];});
+ const r=mk({x:b.x,y:b.y,width:b.w,height:b.h,fill:'rgba(20,120,200,.12)',stroke:'#1478c8','stroke-width':2,'vector-effect':'non-scaling-stroke'});r.dataset.body='1';r.style.cursor='move';
+ const mkp=(d,col,w)=>{const e=document.createElementNS(svg.namespaceURI,'path');e.setAttribute('d',d);e.setAttribute('fill','none');e.setAttribute('stroke',col);e.setAttribute('stroke-width',w);e.setAttribute('vector-effect','non-scaling-stroke');e.setAttribute('stroke-linecap','square');e.style.pointerEvents='none';svg.appendChild(e);};
+ const hs=22/sc,off=3/sc,L=Math.max(8/sc,Math.min(16/sc,Math.min(b.w,b.h)*0.35));   // 和放大鏡一樣：四角「」把手，略在框外
+ [['tl',b.x,b.y],['tr',b.x+b.w,b.y],['bl',b.x,b.y+b.h],['br',b.x+b.w,b.y+b.h]].forEach(a=>{const px=a[1]+(a[0].indexOf('l')>=0?-off:off),py=a[2]+(a[0].indexOf('t')>=0?-off:off),d=brk(a[0],px,py,L);
+  mkp(d,'#fff',6);mkp(d,'#1478c8',3.5);
+  const h=mk({x:a[1]-hs/2,y:a[2]-hs/2,width:hs,height:hs,fill:'transparent'});h.style.cursor=(a[0]==='tl'||a[0]==='br')?'nwse-resize':'nesw-resize';h.dataset.c=a[0];});
  const P=e=>{const rc=svg.getBoundingClientRect();return {x:(e.clientX-rc.left)/sc,y:(e.clientY-rc.top)/sc};};
  svg.onpointerdown=e=>{const t=e.target,p=P(e);if(t.dataset&&t.dataset.c){pushHist();cpDrag={c:t.dataset.c};}else if(t.dataset&&t.dataset.body){pushHist();cpDrag={c:'move',dx:p.x-b.x,dy:p.y-b.y};}if(cpDrag)svg.setPointerCapture(e.pointerId);};
  svg.onpointermove=e=>{if(!cpDrag)return;const p=P(e);if(cpDrag.c==='move'){b.x=Math.round(p.x-cpDrag.dx);b.y=Math.round(p.y-cpDrag.dy);}else resizeHandle(b,cpDrag.c,p);drawPaneBox(sig,o,sc);};
@@ -2160,6 +2168,7 @@ document.getElementById("cmpExpand").onclick=()=>{cmpFull=!cmpFull;document.getE
 document.getElementById("appColChk").onchange=e=>{exSet("app",e.target.checked);renderCompare();};
 document.getElementById("readColChk").onchange=e=>{exSet("read",e.target.checked);renderCompare();};
 document.getElementById("noteColChk").onchange=e=>{exSet("note",e.target.checked);renderCompare();};
+document.getElementById("memoColChk").onchange=e=>{exSet("memo",e.target.checked);renderCompare();};
 document.getElementById("exRowChk").onchange=e=>{showExRow=e.target.checked;renderCompare();};
 document.getElementById("typeMgr").onclick=manageCustomTypes;
 {const bo=document.getElementById("brOutSel");bo.onchange=()=>{state.brOutOnly=bo.value==="out";save();_outCache=null;cmpBranch();};}
@@ -2288,7 +2297,7 @@ const MEMO_IC='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" strok
 function memoGet(r){return (state.memos&&state.memos[r])||"";}
 function memoSet(r,t){state.memos=state.memos||{};if(String(t).trim())state.memos[r]=t;else delete state.memos[r];save();memoRefresh(r);}
 function memoChip(r){const t=memoGet(r);return `<span class="memob${t?" has":""}" data-r="${r}" title="${t?esc(t.slice(0,120)):"寫考證札記"}">${MEMO_IC}</span>`;}
-function memoRefresh(r){document.querySelectorAll(`span.memob[data-r="${r}"]`).forEach(m=>{const t=memoGet(r);m.classList.toggle("has",!!t);m.title=t?t.slice(0,120):"寫考證札記";});magMemoMark();
+function memoRefresh(r){document.querySelectorAll(`textarea.memoin[data-r="${r}"]`).forEach(t=>{if(document.activeElement!==t)t.value=memoGet(r);});document.querySelectorAll(`span.memob[data-r="${r}"]`).forEach(m=>{const t=memoGet(r);m.classList.toggle("has",!!t);m.title=t?t.slice(0,120):"寫考證札記";});magMemoMark();
  const L=document.getElementById("memoListDlg");if(L&&L.open&&!L.contains(document.activeElement))renderMemoList(L);}
 function magMemoRow(){const sel=findSel();if(!sel)return null;const k=sel.pi+"_"+sel.bi,m=computeMap(active);const b=state.versions[active].pages[sel.pi].boxes[sel.bi];
  const r=b.extra?m.extraByKey[k]:m.piByKey[k];return (r!=null&&r>=0&&r<passageChars().length)?r:null;}
@@ -2510,6 +2519,7 @@ v0.9.0・資料只存在本機|v0.9.0・データはこの端末にのみ保存|
 專案|プロジェクト|Project|Projekt|Projet
 切換不同文本的對勘專案|対勘プロジェクトを切り替え|Switch collation project|Kollationsprojekt wechseln|Changer de projet de collation
 複製|複製|Duplicate|Duplizieren|Dupliquer
+札記欄|札記欄|Notes column|Notizspalte|Colonne des notes
 考證札記|考証札記|Research notes|Forschungsnotizen|Notes de recherche
 ＋ 新專案|＋ 新規プロジェクト|＋ New project|＋ Neues Projekt|＋ Nouveau projet
 新增一個對勘專案（另一個文本）|新しい対勘プロジェクト（別の本文）を作成|Create a new collation project (another text)|Neues Kollationsprojekt anlegen (anderer Text)|Créer un nouveau projet de collation (autre texte)
@@ -3796,7 +3806,7 @@ document.getElementById("genVg").onclick=()=>{document.getElementById("genCmp").
   else if(e.key==="ArrowRight"||e.key==="ArrowDown"){step(1);e.preventDefault();}else if(e.key==="ArrowLeft"||e.key==="ArrowUp"){step(-1);e.preventDefault();}},true);})();
 var showBrCol=true;
 function cmpOrder(){return SIGS.map(x=>x[0]);}
-function exRestore(){const h=state.exHidden||{};["br","app","read","note"].forEach(k=>{const on=!h[k];if(exShown(k)!==on){if(k==="br")showBrCol=on;else if(k==="app")showAppCol=on;else if(k==="read")showReadCol=on;else showNoteCol=on;const c=document.getElementById({br:"brColChk",app:"appColChk",read:"readColChk",note:"noteColChk"}[k]);if(c)c.checked=on;}});}
+function exRestore(){const h=state.exHidden||{};["br","app","read","note","memo"].forEach(k=>{const on=!h[k];if(exShown(k)!==on){if(k==="br")showBrCol=on;else if(k==="app")showAppCol=on;else if(k==="read")showReadCol=on;else if(k==="memo")showMemoCol=on;else showNoteCol=on;const c=document.getElementById({br:"brColChk",app:"appColChk",read:"readColChk",note:"noteColChk",memo:"memoColChk"}[k]);if(c)c.checked=on;}});}
 function sigShort(s){return s==="大正"?"大":String(s).replace(/^\d+\.\s*/,"");}   // 講義格式：大正藏簡稱「大」
 (()=>{const b=document.getElementById("taishoBtn");if(b)b.onclick=taishoDlg;const c=document.getElementById("copyOrder");if(c)c.textContent="📋 "+cmpOrder().map(sigShort).join("・");})();
 function cmpBranch(){const body=document.getElementById("cbody");const old=body.querySelector(".brov");if(old)old.remove();
