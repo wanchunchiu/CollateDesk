@@ -90,6 +90,7 @@ dialog.nfdlg{width:min(720px,95vw)}.nfdlg .nfm{font-size:12.5px;color:var(--mute
 dialog.godlg{width:min(520px,94vw)}.godlg .nfm{font-size:12.5px;color:var(--muted);margin:4px 0 8px}.godlg .golist{margin:8px 0;padding-left:1.4em}.godlg .golist li{display:flex;align-items:center;gap:6px;padding:4px 0;font-size:16px}.godlg .golist li span{flex:1}.godlg .nfv{background:oklch(from var(--paper) calc(l - 0.03) c h);border-radius:8px;padding:8px 12px}
 button.ngo{font-size:13px;padding:0 5px;min-width:24px;height:24px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--muted);cursor:pointer}button.ngo.on{border-color:var(--accent);color:var(--accent)}
 dialog.guidedlg{width:min(1280px,96vw);height:92vh;max-height:92vh;padding:0;border:0;border-radius:12px;overflow:hidden;background:#2a1d12}dialog.guidedlg::backdrop{background:rgba(20,12,6,.6)}
+dialog.formdlg{width:min(780px,96vw)}dialog.formdlg .gnew{position:absolute;top:18px;right:66px;z-index:2;font-size:13px;color:#f3ead7;text-decoration:none;opacity:.85}dialog.formdlg .gnew:hover{opacity:1;text-decoration:underline}
 dialog.guidedlg iframe{width:100%;height:100%;border:0;display:block;background:var(--paper)}dialog.guidedlg .gclose{position:absolute;top:10px;right:14px;z-index:2;min-width:40px;min-height:40px;border-radius:50%}
 dialog.memodlg{width:min(560px,94vw)}dialog.memodlg textarea{width:100%;min-height:150px;font:inherit;font-size:15px;line-height:1.7;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);box-sizing:border-box;resize:vertical}
 dialog.memodlg .mmeta{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
@@ -2429,6 +2430,11 @@ function openGuide(href){document.getElementById("guideDlg")?.remove();const d=d
  d.innerHTML=`<button class="btn gclose" aria-label="關閉（Esc）" title="關閉（Esc）">✕</button><iframe src="${esc((href||"guide/")+lang)}" title="使用說明"></iframe>`;
  document.body.appendChild(d);d.querySelector(".gclose").onclick=()=>d.close();d.addEventListener("close",()=>d.remove());d.showModal();}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-guide]");if(a){e.preventDefault();openGuide(a.getAttribute("href"));}});
+function openForm(href){document.getElementById("guideDlg")?.remove();const d=document.createElement("dialog");d.id="guideDlg";d.className="guidedlg formdlg";
+ const u=href+(href.includes("?")?"&":"?")+"embedded=true";
+ d.innerHTML=`<a class="gnew" href="${esc(href)}" target="_blank" rel="noopener">另開分頁</a><button class="btn gclose" aria-label="關閉（Esc）" title="關閉（Esc）">✕</button><iframe src="${esc(u)}" title="意見回饋"></iframe>`;
+ document.body.appendChild(d);d.querySelector(".gclose").onclick=()=>d.close();d.querySelector(".gnew").onclick=()=>d.close();d.addEventListener("close",()=>d.remove());d.showModal();}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-form]");if(a){e.preventDefault();openForm(a.getAttribute("href"));}});
 function cdDialog(html){return new Promise(res=>{const d=document.createElement("dialog");d.className="cddlg";d.innerHTML=html;document.body.appendChild(d);
  d.addEventListener("close",()=>{const r=d.returnValue==="ok"?d:null;res(r);setTimeout(()=>d.remove(),0);});
  d.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>d.close(b.dataset.r));d.showModal();const f=d.querySelector("input[type=text]");if(f){f.focus();f.select();}});}
@@ -2626,6 +2632,7 @@ v0.9.0・資料只存在本機|v0.9.0・データはこの端末にのみ保存|
 其餘各組|その他のグループ|Other groups|Weitere Gruppen|Autres groupes
 依併用順序|並記順に従う|By sigla order|Nach Siglenfolge|Selon l’ordre des sigles
 版本多者在前|版本の多い順|Most witnesses first|Meiste Zeugen zuerst|Plus de témoins d’abord
+另開分頁|新しいタブで開く|Open in new tab|In neuem Tab öffnen|Ouvrir dans un nouvel onglet
 📖 使用說明|📖 使い方|📖 User guide|📖 Anleitung|📖 Guide
 💬 意見回饋|💬 ご意見|💬 Feedback|💬 Feedback|💬 Avis
 考證札記|考証札記|Research notes|Forschungsnotizen|Notes de recherche
