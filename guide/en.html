@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CollateDesk User Guide</title>
+<meta name="claude:search" content="Illustrated guide to the web version of CollateDesk (對勘室). It introduces the features and results, then walks step by step through the twelve versions of the preface to the Shijia fangzhi: creating a project, pasting page images, cutting characters, aligning and annotating, and producing the comparison table, collation notes and variant branch graph, with red frames on every screenshot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  沉靜的學術手冊：先說清楚「這是什麼、能得到什麼」，再一步一步教
+   IDEA   校勘本的朱筆：藍染封面、白紙內頁；截圖上的紅框就是朱筆圈出「按這裡」
+   PICTURE 首屏是《釋迦方志》序異文分支圖逐字展開的動圖
+   COLOUR+TYPE 藍染 #1d3557 色帶、白紙、朱 #c8371d 唯一強調；Noto Serif TC 標題、Noto Sans TC 內文
+   LAYOUT 藍帶開場 → 功能 → 成果 → 十四步（說明在左、畫面在右）→ 標注類型 → 常見問題 → 引用 */
+:root{color-scheme:light dark;--bg:light-dark(#f3ead7,#17110c);--ink:light-dark(#1c1410,#efe4cf);--mute:light-dark(#7a6550,#b8a688);--line:light-dark(#c9b48c,#4a3a28);--ai:light-dark(#2a1d12,#0f0a06);--ai2:light-dark(#ebdfc6,#221810);--zhu:light-dark(#8c2f1a,#e08a6a);--card:light-dark(#fbf6ea,#1f1610)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 "Songti TC","Source Han Serif TC","Noto Serif TC",serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.2;text-wrap:balance;margin:0}
+a{color:var(--zhu)}img{display:block;max-width:100%;height:auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--ai);color:#f3ead7;padding-bottom:0}
+.langs{display:flex;gap:4px;margin:0 0 14px}.langs a{color:#d9c7a8;text-decoration:none;font-size:14px;padding:4px 10px;border-radius:999px;border:1px solid transparent}.langs a[aria-current]{border-color:#a88a64;color:#fff}.langs a:hover{color:#fff}
+.hero .kick{font-size:15px;color:#cdb89a;margin:0 0 10px}
+.hero h1{font-size:clamp(34px,5.2vw,54px);font-weight:900;letter-spacing:.02em}
+.hero h1 small{display:block;font-size:.42em;font-weight:500;color:#d9c7a8;margin-top:12px;letter-spacing:.04em}
+.hero .lead{max-width:62ch;font-size:17px;color:#eadcc4;margin:18px 0 22px}
+.urls{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:baseline;margin:0 0 24px;padding:14px 18px;background:#1a120b;border-radius:10px;max-width:640px;font-size:16px}
+.urls dt{color:#cdb89a;font-size:14px}.urls dd{margin:0;overflow-wrap:anywhere}.urls a{color:#f0c98a;font-weight:500}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.p{background:var(--zhu);color:#fff}.btn.g{border:1.5px solid #a88a64;color:#f3ead7}
+.btn:focus-visible,.shot:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+.hero figure{margin:0;background:#f3ead7;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.hero figure img{width:100%}
+.hero figcaption{background:#1a120b;color:#cdb89a;font-size:13.5px;padding:8px 16px}
+.shot{all:unset;display:block;cursor:zoom-in}
+</style>
+<header class="band hero">
+ <div class="wrap">
+ <nav class="langs" aria-label="Language"><a href="index.html">中文</a><a href="ja.html">日本語</a><a href="en.html" aria-current="page">English</a></nav>
+  <p class="kick">For first-time users: faculty and students</p>
+  <h1>CollateDesk (對勘室) User Guide<small>How to use the web version, with Daoxuan’s preface to the Shijia fangzhi 釋迦方志 as the example</small></h1>
+  <p class="lead">CollateDesk is a <b>character-level collation tool for page images</b> that runs in your browser. Paste in page images of the same passage from different versions; it cuts out each character, lines them up by the order of the base text, and lets you compare the original glyph of every version side by side in one row. The results become a comparison table, collation notes and a variant branch graph. Nothing to install, no account, and your data stays on your own computer.</p>
+  <dl class="urls">
+   <dt>Web version</dt><dd><a href="https://wanchunchiu.github.io/CollateDesk/">https://wanchunchiu.github.io/CollateDesk/</a></dd>
+   <dt>GitHub</dt><dd><a href="https://github.com/wanchunchiu/CollateDesk">https://github.com/wanchunchiu/CollateDesk</a></dd>
+  </dl>
+  <div class="acts">
+   <a class="btn p" href="https://wanchunchiu.github.io/CollateDesk/">Open CollateDesk</a>
+   <a class="btn g" href="#feat">Features</a><a class="btn g" href="#res">Results</a><a class="btn g" href="#steps">How to use</a>
+  </div>
+  <figure><button class="shot" data-src="img/a_vg.webp" aria-label="Enlarge the branch-graph animation"><img src="img/a_vg.webp" alt="Branch graph of the Shijia fangzhi preface unfolding character by character" width="1200" height="653"></button>
+  <figcaption>One of the results: the variant branch graph for twelve versions of the Shijia fangzhi preface. Each coloured line is one version; lines merge where the versions agree and split at variants. “脫” marks a character missing from that version.</figcaption></figure>
+ </div>
+</header>
+
+<style>
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;max-width:1180px;margin:0 auto;padding:6px max(5vw,16px);overflow-x:auto}
+nav.toc a{flex:none;min-height:40px;display:flex;align-items:center;padding:0 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14.5px}
+nav.toc a:hover{background:var(--ai2);color:var(--zhu)}
+@media(max-width:900px){nav.toc{position:static}}
+.sec h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:10px}
+.sec .intro{color:var(--mute);max-width:66ch;margin:0 0 28px}
+</style>
+<nav class="toc" aria-label="Sections"><div class="scroll"><a href="#feat">1. Features</a><a href="#res">2. Results</a><a href="#steps">3. Step by step</a><a href="#types">Annotation types</a><a href="#faq">FAQ</a><a href="#cite">Citation</a></div></nav>
+
+<style>
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ai)}
+.feat{padding:18px 20px 20px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.feat:nth-child(3n){border-right:0}
+.feat h3{font-size:19px;margin-bottom:6px;color:var(--zhu)}
+
+.feat p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.feat:nth-child(3n){border-right:1px solid var(--line)}.feat:nth-child(2n){border-right:0}}
+@media(max-width:560px){.feats{grid-template-columns:minmax(0,1fr)}.feat{border-right:0!important}}
+</style>
+<section class="band sec" id="feat"><div class="wrap">
+ <h2>1. What CollateDesk does</h2>
+ <p class="intro">A conventional apparatus only says “version X reads Y”; the glyph itself is lost in transcription. CollateDesk lets every judgement be checked against the image of the character in the original book. Whether something is a variant reading or a variant form, and whether to report it, remains the reader’s call.</p>
+ <div class="feats">
+  <div class="feat"><h3>Character segmentation</h3><p>Paste a page image and one click finds the text block, the columns and every character box; fix any wrong box one by one. It uses classic image processing: no internet connection and no AI model.</p></div>
+  <div class="feat"><h3>Alignment</h3><p>Boxes are numbered in reading order and matched to the n-th character of the base text. If a missing or extra character throws it off, set an anchor and everything after follows.</p></div>
+  <div class="feat"><h3>Checking and annotating</h3><p>Go through the boxes with the magnifier, enter the actual character, and mark it as a variant reading, variant form, variant word, error, omission, interpolation or uncertain, or a type of your own.</p></div>
+  <div class="feat"><h3>Glyph comparison table</h3><p>One row per character of the base text, one column per version, and each cell holds the original glyph image. Click an image to see it in context on the original page.</p></div>
+  <div class="feat"><h3>Draft collation notes</h3><p>Collation notes are drafted automatically in your sigla order. Edit any entry or mark it as not reported; the sentence pattern, punctuation and wording are all configurable.</p></div>
+  <div class="feat"><h3>Variant branch graph</h3><p>The agreements and differences of a whole passage in one picture. Filter by textual lineage, play it character by character, and download a vector image for papers or slides.</p></div>
+  <div class="feat"><h3>Version details and overview</h3><p>Record each version’s type, lineage, date, holding institution and source, and see the first page of every version side by side.</p></div>
+  <div class="feat"><h3>Research notes</h3><p>Jot down a note on any character while collating or cutting; notes are kept in base-text order.</p></div>
+  <div class="feat"><h3>Look-up, export and backup</h3><p>Look the character up in CBETA, SAT, the Dictionary of Chinese Variant Forms and more with one click. Export results to Word, PDF or text; back up projects or hand them to collaborators.</p></div>
+ </div>
+</div></section>
+
+<style>
+#res{background:var(--ai2)}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.res figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.res figure.w{grid-column:1/-1}
+.res .shot{background:#2a1d12}
+.res figcaption{padding:14px 18px 16px;font-size:15px;color:var(--mute)}
+.res figcaption b{display:block;font-family:"Noto Serif TC",serif;font-size:19px;color:var(--ink);margin-bottom:4px}
+.res figcaption i{font-style:normal;color:var(--zhu);font-size:13.5px;display:block;margin-top:6px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 30px;margin:0 0 24px;font-size:15px;color:var(--mute)}
+.facts b{font-family:"Noto Serif TC",serif;font-size:26px;color:var(--ink);margin-right:4px}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="res"><div class="wrap">
+ <h2>2. Results: the Shijia fangzhi preface</h2>
+ <p class="intro">With the Taishō canon as base text, collated against twelve versions: Japanese manuscripts, Central Plains prints, Jiangnan prints and modern editions. Below is what CollateDesk actually produced.</p>
+ <div class="facts"><span><b>12</b>versions</span><span><b>170</b>characters (title to “玉門之側”)</span><span><b>1,731</b>character boxes</span><span><b>38</b>branch points</span></div>
+ <div class="res">
+  <figure class="w"><button class="shot" data-src="img/table.webp" aria-label="Enlarge the comparison table"><img src="img/table.webp" alt="Comparison table, characters 72–80: glyph images of every version side by side, with branch, notes and research-notes columns on the right" loading="lazy"></button>
+   <figcaption><b>Glyph comparison table</b>Each row is one character of the base text; each column is the original glyph from one version. In the 輸 row, for example, the four Japanese manuscripts are marked in red as variant readings, and the notes column has already drafted “「輸」再・毘・思・磧…”. The rightmost column holds research notes.<i>Exports to Word and PDF</i></figcaption></figure>
+  <figure><button class="shot" data-src="img/branch.webp" aria-label="Enlarge the branch graph"><img src="img/branch.webp" alt="The full branch graph" loading="lazy"></button>
+   <figcaption><b>Variant branch graph</b>Filter by manuscripts, Central Plains prints or Jiangnan prints at the top; “Animate” unfolds it character by character, which works well in class.<i>Downloads as SVG or PNG</i></figcaption></figure>
+  <figure><button class="shot" data-src="img/notes.webp" aria-label="Enlarge the notes"><img src="img/notes.webp" alt="Draft collation notes" loading="lazy"></button>
+   <figcaption><b>Draft collation notes</b>Example, character 4, base 志: 「志」剛・七・興・聖・再；「誌」毘・思・磧；「志」下，興有「卷上」。<i>Exports as plain text (.txt)</i></figcaption></figure>
+  <figure><button class="shot" data-src="img/memolist.webp" aria-label="Enlarge the research notes"><img src="img/memolist.webp" alt="List of research notes" loading="lazy"></button>
+   <figcaption><b>Research notes</b>Notes in base-text order; edit, copy or download them directly. (The three notes shown were written for this demo.)<i>Copy all or download .txt</i></figcaption></figure>
+ </div>
+ <p style="font-size:13px;color:var(--mute);margin-top:16px">Page images in the screenshots belong to their holding institutions and are shown only to illustrate the tool.</p>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.step{counter-increment:s;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start;padding:38px 0;border-top:1px solid var(--line)}
+.step h3{font-size:clamp(22px,2.4vw,28px);margin:0 0 12px;display:flex;gap:12px;align-items:baseline}
+.step h3::before{content:counter(s);font:700 15px "Noto Sans TC",sans-serif;color:#fff;background:var(--ai);min-width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;transform:translateY(-3px)}
+.step p{margin:0 0 10px}
+.step dl{margin:14px 0 0;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:6px 10px;font-size:15px}
+.step dt{font-weight:700;color:var(--zhu)}.step dd{margin:0}
+.step .figs{display:grid;gap:14px}
+.step figure{margin:0}
+.step figure .shot{border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 28px rgba(42,29,18,.16)}
+.step figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}
+.step figcaption::before{content:"";display:inline-block;width:14px;height:10px;border:2.5px solid var(--zhu);border-radius:3px;margin-right:6px;vertical-align:-1px}
+.step figcaption.r::before{display:none}
+kbd{font:600 13px/1 "Noto Sans TC",sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:var(--ai2)}
+@media(max-width:820px){.step{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="steps"><div class="wrap">
+ <h2>3. Step by step</h2>
+ <p class="intro">All screens below are from the web version (<a href="https://wanchunchiu.github.io/CollateDesk/">wanchunchiu.github.io/CollateDesk</a>). Screenshots show the Chinese interface; switch to English from the language menu at top right. The <b style="color:var(--zhu)">red frames</b> mark what to click or fill in. In the app, the “Tour” link at top right shows where every button is.</p>
+ <ol class="steps">
+  <li class="step"><div><h3>Open the site</h3><p>Open the address in Chrome or Edge. The first visit shows a welcome screen; click the examples at the bottom to enlarge them.</p>
+   <dl><dt>Click</dt><dd>“Start my own project”</dd><dt>Best on</dt><dd>a computer screen at least 1280 px wide</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/welcome.webp" aria-label="Enlarge the welcome screen"><img src="img/welcome.webp" alt="Welcome screen; the red frame marks “Start my own project”" loading="lazy"></button><figcaption>Welcome screen</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>Create a project</h3><p>One passage per project; name it “title · fascicle · section”, e.g. 釋迦方志序. To collate the next passage with the same versions, use “Duplicate” so you don’t have to set the versions up again.</p>
+   <dl><dt>Click</dt><dd>“＋ New project” in the project bar at the top</dd><dt>Also</dt><dd>“Rename”, “Duplicate”, “Delete project”</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/newproj.webp" aria-label="Enlarge the project bar"><img src="img/newproj.webp" alt="Project bar; the red frame marks “＋ New project”" loading="lazy"></button><figcaption>The project bar is at the top</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>Paste the base text</h3><p>Paste the base text into the “Base text” box, for example the Taishō text of the Shijia fangzhi preface copied from CBETA. Punctuation does not affect alignment.</p>
+   <dl><dt>Fill in</dt><dd>the “Base text (collated)” box</dd><dt>Tip</dt><dd>once you start on the images, “Collapse” frees up space</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/passage.webp" aria-label="Enlarge the base text"><img src="img/passage.webp" alt="Base-text box, framed in red" loading="lazy"></button><figcaption>Paste the base text</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>Set up the versions</h3><p>The tabs at the top are the versions. Add one with “＋ Add version”; a one- or two-character siglum works best, e.g. 剛, 再, 磧, and it is used in the table and the notes. “Version info” holds the full name, type, lineage, date, holding and source; drag the handle on the left to reorder.</p>
+   <dl><dt>Click</dt><dd>“＋ Add version”, “Version info”</dd><dt>Also</dt><dd>import version data from a CSV file</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/versions.webp" aria-label="Enlarge the version tabs"><img src="img/versions.webp" alt="Version row; red frames mark Version info, Add version and the version tabs" loading="lazy"></button><figcaption>Version buttons and tabs</figcaption></figure>
+   <figure><button class="shot" data-src="img/meta.webp" aria-label="Enlarge Version info"><img src="img/meta.webp" alt="Version info table" loading="lazy"></button><figcaption class="r">The table under “Version info”: sigla, full names, type, lineage and date of the twelve versions</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>Paste page images</h3><p>Pick a version tab and, in the dotted box, press  <kbd>Ctrl</kbd>＋<kbd>V</kbd>  to paste the page image; you can also drag a file in or choose one. A version can have several pages; the number on the tab is the page count.</p>
+   <dl><dt>Paste into</dt><dd>the dotted box under the version tabs</dd><dt>Adjust</dt><dd>“Image height” for display size; “Contrast” for faint ink</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/paste.webp" aria-label="Enlarge the paste area"><img src="img/paste.webp" alt="The Korean first-carving tab has no image yet; the red frame marks the dotted paste area" loading="lazy"></button><figcaption>Versions without images show a dotted paste area</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>Cut characters</h3><p>Press “One click 1→2→3” in the right panel: CollateDesk finds the text block, then the columns, then the character boxes. The animation shows the Korean second carving: 289 boxes in a few seconds.</p>
+   <dl><dt>Click</dt><dd>right panel “Layout” → “One click 1→2→3”</dd><dt>If it’s wrong</dt><dd>“Undo” (<kbd>Ctrl</kbd>＋<kbd>Z</kbd>) or “Clear and restart”; or adjust the area with “Edit blocks” / “Edit lines” and cut again</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/cutbtn.webp" aria-label="Enlarge the cut button"><img src="img/cutbtn.webp" alt="The red frame in the right panel marks “One click 1→2→3”" loading="lazy"></button><figcaption>“One click 1→2→3” is in the right panel</figcaption></figure>
+   <figure><button class="shot" data-src="img/a_cut.webp" aria-label="Enlarge the cutting animation"><img src="img/a_cut.webp" alt="Cutting: block, columns and boxes appear in turn" loading="lazy"></button><figcaption class="r">Cutting: text block → columns → boxes</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>Align the order</h3><p>Click the box of the first character of the passage; the “Selected box” tools appear in the right panel. “Set as section start” makes it character 1 of the base text, and the rest follow in reading order. If an omission or interpolation throws it off, select that box and use “Set box = char # (anchor)” to say which character it is; everything after follows.</p>
+   <dl><dt>Click</dt><dd>right panel “Set as section start (= char 1)”</dd><dt>If off</dt><dd>“Set box = char # (anchor)”, “Char ±1”</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/align.webp" aria-label="Enlarge the alignment tools"><img src="img/align.webp" alt="With a box selected, red frames in the right panel mark “Set as section start” and “Set box = char #”" loading="lazy"></button><figcaption>Selecting a box shows the alignment tools on the right</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>Checking and annotating</h3><p>Click any box to open the magnifier and step through with  <kbd>↑</kbd> <kbd>↓</kbd> . Where a version differs from the base text, type its character in “Actual char” and choose a type from the menu (see Annotation types below). The magnifier buttons adjust the box: add one after, enlarge, shrink, split, delete.</p>
+   <dl><dt>Fill in</dt><dd>the magnifier’s “Actual char” field and type menu</dd><dt>Shortcuts</dt><dd><kbd>↑</kbd><kbd>↓</kbd>  previous / next box, <kbd>V</kbd>  show / hide box</dd><dt>Look up</dt><dd>buttons under the magnifier search the character in CBETA, SAT, the variant-form dictionary, Zitong and more</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/mag.webp" aria-label="Enlarge the magnifier"><img src="img/mag.webp" alt="Magnifier; red frames mark Actual char and the type menu" loading="lazy"></button><figcaption>the magnifier’s “Actual char” field and type menu</figcaption></figure>
+   <figure><button class="shot" data-src="img/a_mag.webp" aria-label="Enlarge the stepping animation"><img src="img/a_mag.webp" alt="Stepping through boxes; the page marks the current box in sync" loading="lazy"></button><figcaption class="r">↓ steps forward; the page highlights the same box</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>Write research notes</h3><p>When something is worth recording, press the note button in the magnifier (or  <kbd>N</kbd>) to write a note on that character; the current version’s siglum is filled in at the start. The comparison table also has a research-notes column you can type into.</p>
+   <dl><dt>Click</dt><dd>the note icon in the magnifier</dd><dt>All notes</dt><dd>“Research notes” in the project bar</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/magmemo.webp" aria-label="Enlarge the note button"><img src="img/magmemo.webp" alt="The red frame in the magnifier marks the note button" loading="lazy"></button><figcaption>The note button in the magnifier</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>Build the comparison table</h3><p>When every version is cut and aligned, press “Table ▶” at the right of the project bar. Click any glyph image in the table and the original page opens on the right with that character in a blue frame; drag it or its corners to fix the crop.</p>
+   <dl><dt>Click</dt><dd>“Table ▶” in the project bar (the “Branch graph” next to it opens the graph directly)</dd><dt>Columns</dt><dd>“View ▾” toggles the branch, Taishō, reading, notes and research-notes columns</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/gencmp.webp" aria-label="Enlarge the table button"><img src="img/gencmp.webp" alt="Red frames in the project bar mark “Branch graph” and “Table”" loading="lazy"></button><figcaption>“Table” and “Branch graph” sit at the right of the project bar</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>Edit the collation notes</h3><p>The notes column is already drafted in sigla order; edit it in place. The report / don’t-report switch on each entry decides individually. Tick “Report variant forms” in the toolbar to include variant forms as well. For the full set, use “Notes ▾” → “Export notes”.</p>
+   <dl><dt>Edit</dt><dd>the notes column on the right of the table</dd><dt>Export</dt><dd>“Notes ▾” → “Export notes” → “Download .txt”</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/notebtn.webp" aria-label="Enlarge the notes button"><img src="img/notebtn.webp" alt="Red frames mark “Notes ▾” in the toolbar and the notes column" loading="lazy"></button><figcaption>“Notes ▾” and the notes column</figcaption></figure>
+   <figure><button class="shot" data-src="img/notes.webp" aria-label="Enlarge the exported notes"><img src="img/notes.webp" alt="The exported notes" loading="lazy"></button><figcaption class="r">The exported notes</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>Set the note format</h3><p>Switch the notes to the pattern you are used to: grouped (default), variants only, base reading first, or your own template. Choose “・” or “、” between sigla, “；” or “，” between groups, whether to add 本 after the sigla, and whether an omission reads なし, 無, 脫 or 闕. The preview uses real entries from the project.</p>
+   <dl><dt>Click</dt><dd>toolbar “Notes ▾” → “Format”</dd><dt>Examples</dt><dd>Grouped: 「志」剛・七・興・聖・再；「誌」毘・思・磧<br>Base first: 「志」，毘・思・磧作「誌」</dd><dt>Note</dt><dd>entries you edited by hand stay as they are; press “Regenerate drafts” to apply the new format everywhere</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/fmtbtn.webp" aria-label="Enlarge the format button"><img src="img/fmtbtn.webp" alt="“Notes ▾” menu; the red frame marks “Format”" loading="lazy"></button><figcaption>“Format” in the “Notes ▾” menu</figcaption></figure>
+   <figure><button class="shot" data-src="img/fmtdlg.webp" aria-label="Enlarge the format window"><img src="img/fmtdlg.webp" alt="Note-format window with “base reading first” selected" loading="lazy" style="max-width:420px"></button><figcaption class="r">Format window: preview with “base reading first”</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>View the branch graph</h3><p>Press “Branch graph” in the table toolbar. Choose all versions or one lineage at the top, “Animate” to unfold it, and “SVG” / “PNG” to download.</p>
+   <dl><dt>Click</dt><dd>toolbar “Branch graph”</dd><dt>Download</dt><dd>top right “SVG” (vector, for papers) or “PNG”</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/vgbtn.webp" aria-label="Enlarge the branch-graph button"><img src="img/vgbtn.webp" alt="The red frame in the toolbar marks “Branch graph”" loading="lazy"></button><figcaption>“Branch graph” in the table toolbar</figcaption></figure>
+   <figure><button class="shot" data-src="img/branch.webp" aria-label="Enlarge the branch graph"><img src="img/branch.webp" alt="Branch graph; red frames mark Animate and the SVG download" loading="lazy"></button><figcaption>“Animate” and the “SVG” download</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>Export the table</h3><p>Export the table to Word (with glyph images, editable) or PDF (saved via print). Only the visible columns and rows are exported, so set them first with “Columns ▾” and “View ▾”.</p>
+   <dl><dt>Click</dt><dd>toolbar “Export ▾” → “Word” or “PDF”</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/export.webp" aria-label="Enlarge the export menu"><img src="img/export.webp" alt="Export menu; red frames mark Word and PDF" loading="lazy"></button><figcaption>The “Export ▾” menu</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>Keep your data</h3><p>Everything lives in this browser only, so back up regularly. To move computers or share with a collaborator, “Export project” to a file; they open it with “Import project” (always as a new project, so nothing is overwritten). In Chrome and Edge you can also set “Auto-save to a file on this computer”, which writes every change to a file you choose.</p>
+   <dl><dt>Click</dt><dd>project bar “Back up all projects”, “Export project”, “Import project”</dd><dt>Auto-save</dt><dd>top of the right panel, “Auto-save to a file on this computer”</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/save.webp" aria-label="Enlarge the save buttons"><img src="img/save.webp" alt="Red frames mark Import project, Export project, Back up all projects and Auto-save to a file" loading="lazy"></button><figcaption>The four buttons for keeping your data</figcaption></figure></div></li>
+ </ol>
+</div></section>
+
+<style>
+#types{background:var(--ai2)}
+table.t{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;font-size:15.5px}
+.t th,.t td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.t th{background:var(--ai);color:#f3ead7;font-weight:500;font-size:14.5px}
+.t td:first-child{font-family:"Noto Serif TC",serif;font-weight:700;white-space:nowrap}
+.sw{display:inline-block;width:12px;height:12px;border:2.5px solid;border-radius:3px;margin-right:8px;vertical-align:-1px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute);font-weight:400;font-family:"Noto Sans TC",sans-serif}.stack td:empty{display:none}}
+</style>
+<section class="band sec" id="types"><div class="wrap">
+ <h2>Annotation types</h2>
+ <p class="intro">Choose from the type menu in the magnifier or the table. The colour is the box colour on the page and in the table; add your own with “Custom types”.</p>
+ <table class="t stack"><thead><tr><th>Type</th><th>When to use</th><th>Example from the Shijia fangzhi preface</th><th>In the notes</th></tr></thead><tbody>
+  <tr><td><span class="sw" style="color:#c0271a"></span>Variant reading</td><td>a different character</td><td>舒: 剛, 興, 聖, 毘, 思, 磧 read 書</td><td>reported</td></tr>
+  <tr><td><span class="sw" style="color:#0f8a3e"></span>Variant form</td><td>another way of writing the same character (眾 / 衆)</td><td>來, 罕: manuscripts and the second carving use other forms</td><td>optional</td></tr>
+  <tr><td><span class="sw" style="color:#1d5fa8"></span>Variant word</td><td>an interchangeable character (花 / 華)</td><td>志: 毘, 思, 磧 read 誌; 竺: all versions write 笁</td><td>optional</td></tr>
+  <tr><td><span class="sw" style="color:#d2691e"></span>Error</td><td>an obvious mis-carving or miscopying</td><td>—</td><td>reported</td></tr>
+  <tr><td><span class="sw" style="color:#6b6b6b"></span>Omission</td><td>the version lacks a character of the base text</td><td>the three characters 道宣撰 are missing from the Taishō</td><td>reported</td></tr>
+  <tr><td><span class="sw" style="color:#8a5a00"></span>Interpolation</td><td>the version has an extra character; it gets its own row under the preceding character</td><td>after 志, the Kōshōji manuscript adds 卷上</td><td>reported</td></tr>
+  <tr><td><span class="sw" style="color:#7a3fb5"></span>Uncertain</td><td>worn or illegible for now</td><td>shown as “？” in the branch graph</td><td>pending</td></tr>
+ </tbody></table>
+</div></section>
+
+<style>
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:16.5px;list-style:none}
+.faq summary::before{content:"＋";color:var(--zhu);margin-right:10px;font-weight:700}.faq details[open] summary::before{content:"－"}
+.faq details p{margin:0 0 14px;color:var(--mute);font-size:15.5px}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="faq"><div class="wrap">
+ <h2>FAQ</h2>
+ <div class="faq">
+  <details open><summary>Do I need to install anything or sign up?</summary><p>No. Open the address in Chrome or Edge. Collation works offline; the look-up buttons under the magnifier need an internet connection.</p></details>
+  <details open><summary>Are my images and data uploaded?</summary><p>No. Projects, images and annotations stay in your own browser; there is no server. That is also why you should “Back up all projects” regularly.</p></details>
+  <details><summary>What if the cutting is inaccurate?</summary><p>Manuscripts with uneven columns, ruled lines or stains often need touching up. Adjust the area with “Edit blocks” / “Edit lines” and cut again, fix boxes one by one in the magnifier, or use “Cut by even grid” to divide by number of columns and characters per column.</p></details>
+  <details><summary>Can I use it for other texts?</summary><p>Yes. Any text with a base text and page images of several versions works: Buddhist scriptures, classics, histories, rubbings of inscriptions. There is no limit on the number of versions.</p></details>
+  <details><summary>Can I publish the page images?</summary><p>CollateDesk ships no images; you supply your own. If you publish results that include page images, follow each holding institution’s rules for permission or attribution.</p></details>
+ </div>
+</div></section>
+
+<style>
+.foot{background:var(--ai);color:#eadcc4}
+.foot h2{color:#fff;font-size:28px;margin-bottom:12px}
+.foot .cite{background:#1a120b;border-radius:10px;padding:16px 18px;font-size:15px;line-height:1.8;margin:0 0 12px}
+.foot .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.foot button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #a88a64;background:transparent;color:#f3ead7;font:700 15px "Noto Sans TC",sans-serif;cursor:pointer}
+.foot a{color:#f0c98a}.foot small{display:block;margin-top:22px;color:#b9a284;font-size:13.5px}
+</style>
+<footer class="band foot" id="cite"><div class="wrap">
+ <h2>Cite CollateDesk</h2>
+ <p class="cite" id="citeZh">邱琬淳，《對勘室｜CollateDesk：字級書影對勘工作臺》，版本 0.9.0（2026），https://github.com/wanchunchiu/CollateDesk。</p>
+ <p class="cite" id="citeEn">Chiu, Wan-chun. 2026. CollateDesk (對勘室 Duikanshi): Character-Level Textual Collation with Source Images. Version 0.9.0. https://github.com/wanchunchiu/CollateDesk.</p>
+ <div class="row"><button data-copy="citeZh">Copy Chinese citation</button><button data-copy="citeEn">Copy English citation</button><span id="copied" role="status" style="font-size:14px;color:#cdb89a"></span></div>
+ <small>CollateDesk is released under the MIT licence. Web version: <a href="https://wanchunchiu.github.io/CollateDesk/">wanchunchiu.github.io/CollateDesk</a>　Source code: <a href="https://github.com/wanchunchiu/CollateDesk">github.com/wanchunchiu/CollateDesk</a></small>
+</div></footer>
+
+<style>
+#lb{position:fixed;inset:0;z-index:50;background:rgba(20,12,6,.9);display:none;align-items:center;justify-content:center;padding:3vh 3vw;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 50px rgba(0,0,0,.5)}
+#lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1b1f24;font-size:22px;cursor:pointer}
+</style>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button aria-label="Close">×</button></div>
+<script>
+{
+ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+ for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+ const lb=document.getElementById('lb'),im=lb.querySelector('img');let back=null;
+ const close=()=>{lb.classList.remove('on');im.removeAttribute('src');if(back)back.focus();};
+ document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{back=b;im.src=b.dataset.src;im.alt=b.querySelector('img').alt;lb.classList.add('on');lb.querySelector('button').focus();}));
+ lb.addEventListener('click',close);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close();});
+ const msg=document.getElementById('copied');
+ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const t=document.getElementById(b.dataset.copy).textContent;
+  try{await navigator.clipboard.writeText(t);msg.textContent='已複製';}catch(e){msg.textContent='無法自動複製，請直接選取上方文字';}
+  setTimeout(()=>msg.textContent='',2500);}));
+}
+</script>
+</body>
+</html>

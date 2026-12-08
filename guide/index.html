@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>對勘室使用說明</title>
+<meta name="claude:search" content="對勘室（CollateDesk）網頁版的圖解使用說明。先介紹對勘室的功能與成果，再以道宣《釋迦方志》序的十二種版本為例，逐步說明從建立專案、貼上書影、切字、對齊、標注，到產出對照表、校勘記、異文分支圖的操作；每一步的截圖都以紅框標出要按的地方。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  沉靜的學術手冊：先說清楚「這是什麼、能得到什麼」，再一步一步教
+   IDEA   校勘本的朱筆：藍染封面、白紙內頁；截圖上的紅框就是朱筆圈出「按這裡」
+   PICTURE 首屏是《釋迦方志》序異文分支圖逐字展開的動圖
+   COLOUR+TYPE 藍染 #1d3557 色帶、白紙、朱 #c8371d 唯一強調；Noto Serif TC 標題、Noto Sans TC 內文
+   LAYOUT 藍帶開場 → 功能 → 成果 → 十四步（說明在左、畫面在右）→ 標注類型 → 常見問題 → 引用 */
+:root{color-scheme:light dark;--bg:light-dark(#f3ead7,#17110c);--ink:light-dark(#1c1410,#efe4cf);--mute:light-dark(#7a6550,#b8a688);--line:light-dark(#c9b48c,#4a3a28);--ai:light-dark(#2a1d12,#0f0a06);--ai2:light-dark(#ebdfc6,#221810);--zhu:light-dark(#8c2f1a,#e08a6a);--card:light-dark(#fbf6ea,#1f1610)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 "Songti TC","Source Han Serif TC","Noto Serif TC",serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;line-height:1.2;text-wrap:balance;margin:0}
+a{color:var(--zhu)}img{display:block;max-width:100%;height:auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--ai);color:#f3ead7;padding-bottom:0}
+.langs{display:flex;gap:4px;margin:0 0 14px}.langs a{color:#d9c7a8;text-decoration:none;font-size:14px;padding:4px 10px;border-radius:999px;border:1px solid transparent}.langs a[aria-current]{border-color:#a88a64;color:#fff}.langs a:hover{color:#fff}
+.hero .kick{font-size:15px;color:#cdb89a;margin:0 0 10px}
+.hero h1{font-size:clamp(34px,5.2vw,54px);font-weight:900;letter-spacing:.02em}
+.hero h1 small{display:block;font-size:.42em;font-weight:500;color:#d9c7a8;margin-top:12px;letter-spacing:.04em}
+.hero .lead{max-width:62ch;font-size:17px;color:#eadcc4;margin:18px 0 22px}
+.urls{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:baseline;margin:0 0 24px;padding:14px 18px;background:#1a120b;border-radius:10px;max-width:640px;font-size:16px}
+.urls dt{color:#cdb89a;font-size:14px}.urls dd{margin:0;overflow-wrap:anywhere}.urls a{color:#f0c98a;font-weight:500}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.p{background:var(--zhu);color:#fff}.btn.g{border:1.5px solid #a88a64;color:#f3ead7}
+.btn:focus-visible,.shot:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+.hero figure{margin:0;background:#f3ead7;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.hero figure img{width:100%}
+.hero figcaption{background:#1a120b;color:#cdb89a;font-size:13.5px;padding:8px 16px}
+.shot{all:unset;display:block;cursor:zoom-in}
+</style>
+<header class="band hero">
+ <div class="wrap">
+ <nav class="langs" aria-label="Language"><a href="index.html" aria-current="page">中文</a><a href="ja.html">日本語</a><a href="en.html">English</a></nav>
+  <p class="kick">給第一次使用的老師與同學</p>
+  <h1>對勘室｜CollateDesk 使用說明<small>網頁版操作指南，以道宣《釋迦方志》序為例</small></h1>
+  <p class="lead">對勘室是一個在瀏覽器裡執行的<b>字級書影對勘工具</b>。把同一段文字在不同版本的書頁圖貼進來，它會逐字切出字框、依底本字序排齊，讓你在同一列上直接比較每個版本的原字形，並整理成對照表、校勘記與異文分支圖。不必安裝、不必註冊，資料只存在自己的電腦。</p>
+  <dl class="urls">
+   <dt>網頁版</dt><dd><a href="https://wanchunchiu.github.io/CollateDesk/">https://wanchunchiu.github.io/CollateDesk/</a></dd>
+   <dt>GitHub</dt><dd><a href="https://github.com/wanchunchiu/CollateDesk">https://github.com/wanchunchiu/CollateDesk</a></dd>
+  </dl>
+  <div class="acts">
+   <a class="btn p" href="https://wanchunchiu.github.io/CollateDesk/">開啟對勘室網頁版</a>
+   <a class="btn g" href="#feat">功能</a><a class="btn g" href="#res">成果</a><a class="btn g" href="#steps">操作步驟</a>
+  </div>
+  <figure><button class="shot" data-src="img/a_vg.webp" aria-label="放大異文分支圖動畫"><img src="img/a_vg.webp" alt="《釋迦方志》序異文分支圖逐字展開" width="1200" height="653"></button>
+  <figcaption>成果之一：《釋迦方志》序十二種版本的異文分支圖。每條色線是一個版本，相同處合股，有異文就分岔，「脫」表示該版缺字。</figcaption></figure>
+ </div>
+</header>
+
+<style>
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;max-width:1180px;margin:0 auto;padding:6px max(5vw,16px);overflow-x:auto}
+nav.toc a{flex:none;min-height:40px;display:flex;align-items:center;padding:0 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14.5px}
+nav.toc a:hover{background:var(--ai2);color:var(--zhu)}
+@media(max-width:900px){nav.toc{position:static}}
+.sec h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:10px}
+.sec .intro{color:var(--mute);max-width:66ch;margin:0 0 28px}
+</style>
+<nav class="toc" aria-label="章節"><div class="scroll"><a href="#feat">一、功能</a><a href="#res">二、成果</a><a href="#steps">三、操作步驟</a><a href="#types">標注類型</a><a href="#faq">常見問題</a><a href="#cite">引用</a></div></nav>
+
+<style>
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ai)}
+.feat{padding:18px 20px 20px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.feat:nth-child(3n){border-right:0}
+.feat h3{font-size:19px;margin-bottom:6px;color:var(--zhu)}
+
+.feat p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.feat:nth-child(3n){border-right:1px solid var(--line)}.feat:nth-child(2n){border-right:0}}
+@media(max-width:560px){.feats{grid-template-columns:minmax(0,1fr)}.feat{border-right:0!important}}
+</style>
+<section class="band sec" id="feat"><div class="wrap">
+ <h2>一、對勘室的功能</h2>
+ <p class="intro">傳統校勘記只寫「某本作某」，字形本身在轉錄時就消失了。對勘室讓每一條判斷都能回到原書的字圖去核對；異文、異體、要不要出校，判斷仍由讀者決定。</p>
+ <div class="feats">
+  <div class="feat"><h3>書影切字</h3><p>貼上書頁圖，一鍵自動找出正文區塊、直行與字框；切錯的框可以逐一修正。用傳統影像處理，不需網路、不用 AI 模型。</p></div>
+  <div class="feat"><h3>字序對齊</h3><p>字框依閱讀順序編號，對到底本第幾字。遇到缺字、衍字造成的錯位，用錨點指定，後面自動順延。</p></div>
+  <div class="feat"><h3>逐字核對與標注</h3><p>放大鏡逐格看字，填入實際字形，標為異文、異體字、異體詞、訛字、脫字、衍字或不確定，也能自訂類型。</p></div>
+  <div class="feat"><h3>字圖對照表</h3><p>底本一字一列、一版一欄，格子裡是各版原字圖；點字圖即可回看原頁上下文。</p></div>
+  <div class="feat"><h3>校勘記草稿</h3><p>依版本併用順序自動起草校勘記，可逐條修改，或決定某條不出校；句式、標點與用語可自訂。</p></div>
+  <div class="feat"><h3>異文分支圖</h3><p>把整段異同畫成一張圖，可依版本系統篩選、逐字播放，下載向量圖放進論文或簡報。</p></div>
+  <div class="feat"><h3>版本屬性與一覽</h3><p>記錄每個版本的類型、系統、年代、館藏地與出處，並排出各版首頁書影。</p></div>
+  <div class="feat"><h3>考證札記</h3><p>對照或切字時隨手替某個字寫筆記，自動依字序整理成一份札記。</p></div>
+  <div class="feat"><h3>查詢、匯出與備份</h3><p>一鍵以這個字查 CBETA、SAT、異體字字典等；成果匯出 Word、PDF、文字檔；專案可備份、交給合作者匯入。</p></div>
+ </div>
+</div></section>
+
+<style>
+#res{background:var(--ai2)}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.res figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.res figure.w{grid-column:1/-1}
+.res .shot{background:#2a1d12}
+.res figcaption{padding:14px 18px 16px;font-size:15px;color:var(--mute)}
+.res figcaption b{display:block;font-family:"Noto Serif TC",serif;font-size:19px;color:var(--ink);margin-bottom:4px}
+.res figcaption i{font-style:normal;color:var(--zhu);font-size:13.5px;display:block;margin-top:6px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 30px;margin:0 0 24px;font-size:15px;color:var(--mute)}
+.facts b{font-family:"Noto Serif TC",serif;font-size:26px;color:var(--ink);margin-right:4px}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="res"><div class="wrap">
+ <h2>二、成果：《釋迦方志》序</h2>
+ <p class="intro">以《大正藏》為底本，對校日本古寫經、中原系刊本、江南系刊本與近代排印本，共十二種版本。下面是對勘室實際產出的成果。</p>
+ <div class="facts"><span><b>12</b>種版本</span><span><b>170</b>字（序題至「玉門之側」）</span><span><b>1,731</b>個字框</span><span><b>38</b>處分支</span></div>
+ <div class="res">
+  <figure class="w"><button class="shot" data-src="img/table.webp" aria-label="放大字圖對照表"><img src="img/table.webp" alt="字圖對照表：第72至80字，各版字圖並排，右側為分支、校勘記與考證札記欄" loading="lazy"></button>
+   <figcaption><b>字圖對照表</b>每列是底本一個字，每欄是一個版本的原字圖。例如「輸」一列，四種古寫經以紅框標為異文，右側校勘記欄已自動起草「輸」再・毘・思・磧……；最右一欄是考證札記。<i>可匯出 Word、PDF</i></figcaption></figure>
+  <figure><button class="shot" data-src="img/branch.webp" aria-label="放大異文分支圖"><img src="img/branch.webp" alt="異文分支圖全圖" loading="lazy"></button>
+   <figcaption><b>異文分支圖</b>上方可按古寫經系、中原刊本系、江南刊本系篩選；「動畫」逐字展開，課堂上很好用。<i>可下載 SVG、PNG</i></figcaption></figure>
+  <figure><button class="shot" data-src="img/notes.webp" aria-label="放大校勘記"><img src="img/notes.webp" alt="校勘記草稿" loading="lazy"></button>
+   <figcaption><b>校勘記草稿</b>例：第 4 字底本「志」——「志」剛・七・興・聖・再；「誌」毘・思・磧；「志」下，興有「卷上」。<i>可匯出純文字 .txt</i></figcaption></figure>
+  <figure><button class="shot" data-src="img/memolist.webp" aria-label="放大考證札記"><img src="img/memolist.webp" alt="考證札記列表" loading="lazy"></button>
+   <figcaption><b>考證札記</b>依底本字序整理的筆記，可直接修改、複製或下載。（圖中三則為示範而寫。）<i>可複製全文、下載 .txt</i></figcaption></figure>
+ </div>
+ <p style="font-size:13px;color:var(--mute);margin-top:16px">截圖中的書影屬各收藏機構，僅用於說明功能。</p>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.step{counter-increment:s;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start;padding:38px 0;border-top:1px solid var(--line)}
+.step h3{font-size:clamp(22px,2.4vw,28px);margin:0 0 12px;display:flex;gap:12px;align-items:baseline}
+.step h3::before{content:counter(s);font:700 15px "Noto Sans TC",sans-serif;color:#fff;background:var(--ai);min-width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;transform:translateY(-3px)}
+.step p{margin:0 0 10px}
+.step dl{margin:14px 0 0;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:6px 10px;font-size:15px}
+.step dt{font-weight:700;color:var(--zhu)}.step dd{margin:0}
+.step .figs{display:grid;gap:14px}
+.step figure{margin:0}
+.step figure .shot{border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 28px rgba(42,29,18,.16)}
+.step figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}
+.step figcaption::before{content:"";display:inline-block;width:14px;height:10px;border:2.5px solid var(--zhu);border-radius:3px;margin-right:6px;vertical-align:-1px}
+.step figcaption.r::before{display:none}
+kbd{font:600 13px/1 "Noto Sans TC",sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:var(--ai2)}
+@media(max-width:820px){.step{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="steps"><div class="wrap">
+ <h2>三、操作步驟</h2>
+ <p class="intro">以下都是網頁版（<a href="https://wanchunchiu.github.io/CollateDesk/">wanchunchiu.github.io/CollateDesk</a>）的畫面。截圖中的<b style="color:var(--zhu)">紅框</b>就是要按或要填的地方。在網頁版裡也可以隨時按標題列右上角的「導覽」，看各按鈕的位置。</p>
+ <ol class="steps">
+  <li class="step"><div><h3>開啟網站</h3><p>用 Chrome 或 Edge 打開網址。第一次開啟會出現歡迎畫面，下方有做出來的樣子可以點開放大。</p>
+   <dl><dt>按</dt><dd>「建立自己的專案」</dd><dt>建議</dt><dd>電腦螢幕、寬度 1280 像素以上</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/welcome.webp" aria-label="放大歡迎畫面"><img src="img/welcome.webp" alt="歡迎畫面，紅框標出「建立自己的專案」" loading="lazy"></button><figcaption>歡迎畫面</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>建立專案</h3><p>一段文字一個專案，名稱可用「書名・卷・段」，例如「釋迦方志序」。之後要用同一組版本校下一段，按「複製」另存一份，版本設定就不必重填。</p>
+   <dl><dt>按</dt><dd>上方專案列「＋ 新專案」</dd><dt>另有</dt><dd>「改名」「複製」「刪除專案」</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/newproj.webp" aria-label="放大專案列"><img src="img/newproj.webp" alt="專案列，紅框標出「＋ 新專案」" loading="lazy"></button><figcaption>專案列在畫面上方</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>貼上校定本文（底本）</h3><p>把底本正文貼進「校定本文」框，例如從 CBETA 複製《大正藏》的《釋迦方志》序。標點不影響對齊。</p>
+   <dl><dt>填</dt><dd>「校定本文（底本）」文字框</dd><dt>提示</dt><dd>開始看書影後，可按「收合」騰出空間</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/passage.webp" aria-label="放大校定本文"><img src="img/passage.webp" alt="校定本文框，紅框標出" loading="lazy"></button><figcaption>貼上底本文字</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>設定版本</h3><p>上方分頁就是各版本。按「＋ 新增版本」加版本，略號建議一到兩字，例如「剛」「再」「磧」，對照表與校勘記都會用它。按「版本屬性」可填全名、類型、系統、年代、館藏地與出處，拖曳左側把手調整順序。</p>
+   <dl><dt>按</dt><dd>「＋ 新增版本」、「版本屬性」</dd><dt>另有</dt><dd>從 CSV 一次匯入版本資料</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/versions.webp" aria-label="放大版本分頁"><img src="img/versions.webp" alt="版本列，紅框標出版本屬性、新增版本與版本分頁" loading="lazy"></button><figcaption>版本按鈕與版本分頁</figcaption></figure>
+   <figure><button class="shot" data-src="img/meta.webp" aria-label="放大版本屬性"><img src="img/meta.webp" alt="版本屬性表" loading="lazy"></button><figcaption class="r">按「版本屬性」後出現的表格：十二個版本的略號、全名、類型、系統、年代</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>貼上書影</h3><p>點某個版本的分頁，在虛線框裡按 <kbd>Ctrl</kbd>＋<kbd>V</kbd> 貼上書頁圖，也可以拖放圖檔或點選檔案。一個版本可以有好幾頁；分頁上的數字是頁數。</p>
+   <dl><dt>貼在</dt><dd>版本分頁下方的虛線框</dd><dt>調整</dt><dd>「大圖高度」改顯示大小；淡墨頁面可拉「黑白加強」</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/paste.webp" aria-label="放大貼圖區"><img src="img/paste.webp" alt="高麗初雕分頁尚無書影，紅框標出虛線貼圖區" loading="lazy"></button><figcaption>尚未貼圖的版本，會顯示虛線貼圖區</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>切字</h3><p>按右欄的「一鍵 1→2→3」，對勘室依序找出正文區塊、偵測直行、在行內切出字框。右下動圖是高麗再雕本：幾秒內切出 289 個字框。</p>
+   <dl><dt>按</dt><dd>右欄「版面切分」→「一鍵 1→2→3」</dd><dt>切錯</dt><dd>「還原上一步」（<kbd>Ctrl</kbd>＋<kbd>Z</kbd>）或「清除重來」；也可用「編輯區塊」「編輯行」調整範圍再切</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/cutbtn.webp" aria-label="放大切字按鈕"><img src="img/cutbtn.webp" alt="右欄紅框標出「一鍵 1→2→3」" loading="lazy"></button><figcaption>「一鍵 1→2→3」在右欄</figcaption></figure>
+   <figure><button class="shot" data-src="img/a_cut.webp" aria-label="放大切字動圖"><img src="img/a_cut.webp" alt="切字過程：區塊、直行、字框依序出現" loading="lazy"></button><figcaption class="r">切字過程：正文區塊 → 直行 → 字框</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>對齊字序</h3><p>點書影上本段第一個字的字框，右欄會出現「選取框」工具。按「設為段落起點」，這個框就是底本第 1 字，後面依閱讀順序自動對上。中間若因缺字或衍字錯位，選那個框按「設此框＝此字#」指定它是第幾字（錨點），後面自動順延。</p>
+   <dl><dt>按</dt><dd>右欄「設為段落起點（＝第1字）」</dd><dt>錯位時</dt><dd>「設此框＝此字#」「對應字 ±1」</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/align.webp" aria-label="放大對齊工具"><img src="img/align.webp" alt="選取字框後，右欄紅框標出「設為段落起點」與「設此框＝此字#」" loading="lazy"></button><figcaption>選取字框後，右欄出現對齊工具</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>逐字核對與標注</h3><p>點任一字框打開放大鏡，用 <kbd>↑</kbd> <kbd>↓</kbd> 逐格前進。遇到與底本不同的字，在「實際字」填入該版的字，再從類型選單選擇（見下方〈標注類型〉）。放大鏡上的按鈕可調整字框：補一格、放大、縮小、切半、刪除。</p>
+   <dl><dt>填</dt><dd>放大鏡的「實際字」與類型選單</dd><dt>快速鍵</dt><dd><kbd>↑</kbd><kbd>↓</kbd> 上下格、<kbd>V</kbd> 顯示／隱藏框</dd><dt>查詢</dt><dd>放大鏡下方按鈕以這個字查 CBETA、SAT、異體字字典、字統等</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/mag.webp" aria-label="放大放大鏡"><img src="img/mag.webp" alt="放大鏡，紅框標出實際字與類型選單" loading="lazy"></button><figcaption>放大鏡的「實際字」與類型選單</figcaption></figure>
+   <figure><button class="shot" data-src="img/a_mag.webp" aria-label="放大逐格動圖"><img src="img/a_mag.webp" alt="放大鏡逐格前進，頁圖同步標出目前字框" loading="lazy"></button><figcaption class="r">按 ↓ 逐格前進，頁圖同步標出目前的框</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>寫考證札記</h3><p>看到值得記下的地方，按放大鏡上的筆記鈕（或 <kbd>N</kbd>）替這個字寫札記，開頭會自動帶入目前版本的略號。對照表裡也有「考證札記」欄，可以直接寫。</p>
+   <dl><dt>按</dt><dd>放大鏡上的筆記圖示</dd><dt>全部札記</dt><dd>專案列「考證札記」</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/magmemo.webp" aria-label="放大筆記鈕"><img src="img/magmemo.webp" alt="放大鏡上紅框標出筆記鈕" loading="lazy"></button><figcaption>放大鏡上的筆記鈕</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>產生對照表</h3><p>各版都切好、對齊後，按專案列右邊的「對照表」。表內點任一字圖，右側會打開該版原頁，藍框標出這個字，可直接拖移或拉角修正裁切。</p>
+   <dl><dt>按</dt><dd>專案列「對照表 ▶」（旁邊的「分支圖」可直接看分支圖）</dd><dt>欄位</dt><dd>「顯示 ▾」可開關分支欄、大正校勘欄、音讀欄、校勘記欄、札記欄</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/gencmp.webp" aria-label="放大對照表按鈕"><img src="img/gencmp.webp" alt="專案列紅框標出「分支圖」與「對照表」" loading="lazy"></button><figcaption>「對照表」與「分支圖」在專案列右邊</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>整理校勘記</h3><p>「校勘記」欄已依版本併用順序起草好，可直接在欄內修改；每條旁的「出校／不出校」可個別決定。勾選工具列的「異體出校」，異體字也會寫進校勘記。要整份拿出去用，按「校勘記 ▾」→「匯出校勘記」。</p>
+   <dl><dt>改</dt><dd>表格右側「校勘記」欄</dd><dt>匯出</dt><dd>「校勘記 ▾」→「匯出校勘記」→「下載 .txt」</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/notebtn.webp" aria-label="放大校勘記按鈕"><img src="img/notebtn.webp" alt="對照表工具列紅框標出「校勘記 ▾」與校勘記欄" loading="lazy"></button><figcaption>「校勘記 ▾」與表內的校勘記欄</figcaption></figure>
+   <figure><button class="shot" data-src="img/notes.webp" aria-label="放大匯出的校勘記"><img src="img/notes.webp" alt="匯出的校勘記全文" loading="lazy"></button><figcaption class="r">匯出的校勘記全文</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>設定校勘記格式</h3><p>校勘記的句式可以換成你習慣的寫法：「分組列出」（預設）、「只列異本」、「標出底本」，或自己排句式。版本之間用「・」或「、」，各組之間用「；」或「，」，版本名後加不加「本」，脫字寫「なし」「無」「脫」或「闕」，都可以選。下方預覽用的是這個專案的實際條目。</p>
+   <dl><dt>按</dt><dd>對照表工具列「校勘記 ▾」→「格式設定」</dd><dt>例</dt><dd>分組列出：「志」剛・七・興・聖・再；「誌」毘・思・磧<br>標出底本：「志」，毘・思・磧作「誌」</dd><dt>注意</dt><dd>已手改過的條目不會變；要全部套用新格式，按「草稿重生成」</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/fmtbtn.webp" aria-label="放大格式設定按鈕"><img src="img/fmtbtn.webp" alt="「校勘記 ▾」選單，紅框標出「格式設定」" loading="lazy"></button><figcaption>「校勘記 ▾」選單裡的「格式設定」</figcaption></figure>
+   <figure><button class="shot" data-src="img/fmtdlg.webp" aria-label="放大格式設定視窗"><img src="img/fmtdlg.webp" alt="校勘記格式設定視窗，選了「標出底本」" loading="lazy" style="max-width:420px"></button><figcaption class="r">格式設定視窗：選「標出底本」時的預覽</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>看異文分支圖</h3><p>在對照表工具列按「分支圖」。上方可選看全部或某一系統的版本；按「動畫」逐字展開，按「SVG」「PNG」下載。</p>
+   <dl><dt>按</dt><dd>對照表工具列「分支圖」</dd><dt>下載</dt><dd>右上「SVG」（論文用向量圖）、「PNG」</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/vgbtn.webp" aria-label="放大分支圖按鈕"><img src="img/vgbtn.webp" alt="對照表工具列紅框標出「分支圖」" loading="lazy"></button><figcaption>對照表工具列的「分支圖」</figcaption></figure>
+   <figure><button class="shot" data-src="img/branch.webp" aria-label="放大分支圖"><img src="img/branch.webp" alt="分支圖，紅框標出動畫與 SVG 下載" loading="lazy"></button><figcaption>「動畫」與「SVG」下載</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>匯出對照表</h3><p>對照表可以匯出 Word（含字圖，可再編輯）或 PDF（以列印方式另存）。匯出的是目前顯示的欄位與列，先用「欄位▾」「顯示 ▾」決定要哪些欄。</p>
+   <dl><dt>按</dt><dd>對照表工具列「匯出 ▾」→「Word」或「PDF」</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/export.webp" aria-label="放大匯出選單"><img src="img/export.webp" alt="匯出選單，紅框標出 Word 與 PDF" loading="lazy"></button><figcaption>「匯出 ▾」選單</figcaption></figure></div></li>
+
+  <li class="step"><div><h3>保存資料</h3><p>所有資料只存在這個瀏覽器裡，請定期備份。換電腦或交給合作者時，用「匯出專案」存成檔案，對方按「匯入專案」打開（一律另開新專案，不會蓋掉原有資料）。用 Chrome、Edge 時，還可設定「自動存到電腦檔案」，每次修改自動寫進指定的檔案。</p>
+   <dl><dt>按</dt><dd>專案列「備份全部專案」「匯出專案」「匯入專案」</dd><dt>自動存</dt><dd>右欄最上方「自動存到電腦檔案」</dd></dl></div>
+   <div class="figs"><figure><button class="shot" data-src="img/save.webp" aria-label="放大保存按鈕"><img src="img/save.webp" alt="紅框標出匯入專案、匯出專案、備份全部專案與自動存到電腦檔案" loading="lazy"></button><figcaption>保存資料的四個按鈕</figcaption></figure></div></li>
+ </ol>
+</div></section>
+
+<style>
+#types{background:var(--ai2)}
+table.t{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;font-size:15.5px}
+.t th,.t td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.t th{background:var(--ai);color:#f3ead7;font-weight:500;font-size:14.5px}
+.t td:first-child{font-family:"Noto Serif TC",serif;font-weight:700;white-space:nowrap}
+.sw{display:inline-block;width:12px;height:12px;border:2.5px solid;border-radius:3px;margin-right:8px;vertical-align:-1px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute);font-weight:400;font-family:"Noto Sans TC",sans-serif}.stack td:empty{display:none}}
+</style>
+<section class="band sec" id="types"><div class="wrap">
+ <h2>標注類型</h2>
+ <p class="intro">在放大鏡或對照表的類型選單選擇。顏色是頁圖與對照表上的框色；也可以按「自訂類型」新增。</p>
+ <table class="t stack"><thead><tr><th>類型</th><th>什麼時候用</th><th>《釋迦方志》序中的例子</th><th>校勘記</th></tr></thead><tbody>
+  <tr><td><span class="sw" style="color:#c0271a"></span>異文</td><td>用字不同</td><td>「舒」：剛・興・聖・毘・思・磧作「書」</td><td>出校</td></tr>
+  <tr><td><span class="sw" style="color:#0f8a3e"></span>異體字</td><td>同一個字的不同寫法（如 眾／衆）</td><td>「來」「罕」：寫本與再雕本作別體</td><td>可選擇出校與否</td></tr>
+  <tr><td><span class="sw" style="color:#1d5fa8"></span>異體詞</td><td>可通用的不同用字（如 花／華）</td><td>「志」：毘・思・磧作「誌」；「竺」：各版作「笁」</td><td>可選擇出校與否</td></tr>
+  <tr><td><span class="sw" style="color:#d2691e"></span>訛字</td><td>明顯誤刻、誤寫</td><td>—</td><td>出校</td></tr>
+  <tr><td><span class="sw" style="color:#6b6b6b"></span>脫字</td><td>該版少了底本的字</td><td>「道宣撰」三字，大正藏無</td><td>出校</td></tr>
+  <tr><td><span class="sw" style="color:#8a5a00"></span>衍字</td><td>該版多出底本沒有的字，另起一列排在前一字之下</td><td>「志」下，興聖寺本多「卷上」</td><td>出校</td></tr>
+  <tr><td><span class="sw" style="color:#7a3fb5"></span>不確定</td><td>字跡漫漶，暫時無法判斷</td><td>分支圖上標為「？」</td><td>待定</td></tr>
+ </tbody></table>
+</div></section>
+
+<style>
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:16.5px;list-style:none}
+.faq summary::before{content:"＋";color:var(--zhu);margin-right:10px;font-weight:700}.faq details[open] summary::before{content:"－"}
+.faq details p{margin:0 0 14px;color:var(--mute);font-size:15.5px}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="faq"><div class="wrap">
+ <h2>常見問題</h2>
+ <div class="faq">
+  <details open><summary>需要安裝或註冊嗎？</summary><p>不需要。用 Chrome 或 Edge 打開網址就能用。對勘功能可以離線使用；放大鏡下方的查詢按鈕需要連網。</p></details>
+  <details open><summary>我的書影和資料會被上傳嗎？</summary><p>不會。專案、書影與標注都只存在你自己的瀏覽器裡，沒有伺服器。也因此請記得定期「備份全部專案」。</p></details>
+  <details><summary>切字不準怎麼辦？</summary><p>寫本行距不勻、有界欄或污損時，常要手修。可以用「編輯區塊」「編輯行」調整範圍後重切，在放大鏡裡逐格修正，或改用「等距網格切割」依行數與每行字數平均切開。</p></details>
+  <details><summary>能用在其他文本嗎？</summary><p>可以。任何有底本文字、又有多個版本書影的文本都能用：佛典、經史子集、碑刻拓本都可以，版本數沒有上限。</p></details>
+  <details><summary>書影可以公開發表嗎？</summary><p>對勘室不附任何書影，圖由使用者自行取得。含書影的成果要公開發表，請依各收藏機構規定申請或註明出處。</p></details>
+ </div>
+</div></section>
+
+<style>
+.foot{background:var(--ai);color:#eadcc4}
+.foot h2{color:#fff;font-size:28px;margin-bottom:12px}
+.foot .cite{background:#1a120b;border-radius:10px;padding:16px 18px;font-size:15px;line-height:1.8;margin:0 0 12px}
+.foot .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.foot button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #a88a64;background:transparent;color:#f3ead7;font:700 15px "Noto Sans TC",sans-serif;cursor:pointer}
+.foot a{color:#f0c98a}.foot small{display:block;margin-top:22px;color:#b9a284;font-size:13.5px}
+</style>
+<footer class="band foot" id="cite"><div class="wrap">
+ <h2>引用對勘室</h2>
+ <p class="cite" id="citeZh">邱琬淳，《對勘室｜CollateDesk：字級書影對勘工作臺》，版本 0.9.0（2026），https://github.com/wanchunchiu/CollateDesk。</p>
+ <p class="cite" id="citeEn">Chiu, Wan-chun. 2026. CollateDesk (對勘室 Duikanshi): Character-Level Textual Collation with Source Images. Version 0.9.0. https://github.com/wanchunchiu/CollateDesk.</p>
+ <div class="row"><button data-copy="citeZh">複製中文引用</button><button data-copy="citeEn">Copy English citation</button><span id="copied" role="status" style="font-size:14px;color:#cdb89a"></span></div>
+ <small>對勘室以 MIT 授權公開。網頁版：<a href="https://wanchunchiu.github.io/CollateDesk/">wanchunchiu.github.io/CollateDesk</a>　原始碼：<a href="https://github.com/wanchunchiu/CollateDesk">github.com/wanchunchiu/CollateDesk</a></small>
+</div></footer>
+
+<style>
+#lb{position:fixed;inset:0;z-index:50;background:rgba(20,12,6,.9);display:none;align-items:center;justify-content:center;padding:3vh 3vw;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 50px rgba(0,0,0,.5)}
+#lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1b1f24;font-size:22px;cursor:pointer}
+</style>
+<div id="lb" role="dialog" aria-modal="true" aria-label="放大圖片"><img alt=""><button aria-label="關閉">×</button></div>
+<script>
+{
+ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+ for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+ const lb=document.getElementById('lb'),im=lb.querySelector('img');let back=null;
+ const close=()=>{lb.classList.remove('on');im.removeAttribute('src');if(back)back.focus();};
+ document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{back=b;im.src=b.dataset.src;im.alt=b.querySelector('img').alt;lb.classList.add('on');lb.querySelector('button').focus();}));
+ lb.addEventListener('click',close);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close();});
+ const msg=document.getElementById('copied');
+ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const t=document.getElementById(b.dataset.copy).textContent;
+  try{await navigator.clipboard.writeText(t);msg.textContent='已複製';}catch(e){msg.textContent='無法自動複製，請直接選取上方文字';}
+  setTimeout(()=>msg.textContent='',2500);}));
+}
+</script>
+</body>
+</html>
