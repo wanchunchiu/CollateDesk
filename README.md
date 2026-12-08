@@ -62,7 +62,7 @@ BibTeX 與機器可讀的引用資訊見 repo 根目錄的 `CITATION.cff`。
 網址：https://wanchunchiu.github.io/CollateDesk/ （用 Chrome 或 Edge 開啟）
 
 
-從建立專案到匯出成果，依序做下面十步。程式內的「📘 操作步驟」是同一份內容；想看各功能在畫面上的位置，按畫面右上角「導覽」。
+從建立專案到匯出成果，依序做下面十步。圖解版見網站標題列的「使用說明」（https://wanchunchiu.github.io/CollateDesk/guide/）；想看各功能在畫面上的位置，按畫面右上角「導覽」。
 
 | 步驟 | 做什麼 | 在哪裡 |
 |---|---|---|

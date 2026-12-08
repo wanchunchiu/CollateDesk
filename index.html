@@ -246,7 +246,7 @@ table.mx td.tvar{background:oklch(from var(--paper) calc(l - 0.005) max(0, calc(
 table.mx td.tvar .tin{color:oklch(from var(--ok) calc(l + 0.041) max(0, calc(c + 0.042)) calc(h - 13.7));font-weight:700}
 table.mx td.tstar{background:oklch(from var(--paper) calc(l - 0.016) max(0, calc(c + 0.005)) calc(h - 135.7)) !important}
 table.mx td.tstar .tin{color:#7a3fb5;font-weight:700}
-.btn[hidden],button[hidden],label[hidden]{display:none!important}
+.btn[hidden],button[hidden],label[hidden],a[hidden]{display:none!important}
 rect.hd{fill:#1478c8;stroke:#fff;stroke-width:.6;pointer-events:none}
 rect.mhd{cursor:pointer}
 rect.gframe{fill:oklch(from var(--ok) l c h / .05);stroke:var(--ok);stroke-width:2;stroke-dasharray:7 4;vector-effect:non-scaling-stroke;pointer-events:none}
@@ -695,7 +695,7 @@ body.tx-washi,body.tx-washi header{background-color:oklch(from var(--paper) calc
  <div>
   <h1 class="t1">對勘室｜CollateDesk</h1>
   <div class="tagline" style="margin:2px 0 6px;color:oklch(from var(--accent) calc(l - 0.049) max(0, calc(c - 0.039)) calc(h + 15.6));font-size:15px;letter-spacing:.08em">字級書影對勘工作臺<span style="display:block;font-size:12px;letter-spacing:.02em;color:oklch(from var(--muted) calc(l + 0.031) max(0, calc(c + 0.014)) calc(h - 2.8));font-style:italic">Character-Level Textual Collation with Source Images</span><span id="appVer" style="color:oklch(from var(--muted) calc(l + 0.031) max(0, calc(c + 0.014)) calc(h - 2.8));display:block;margin-top:3px;font-size:12px;letter-spacing:.02em" title="資料只存在這個瀏覽器裡；請定期備份全部專案"></span></div>
-  <div class="hlinks"><a href="guide/" target="_blank" rel="noopener" title="圖解使用說明（中文・日本語・English）">📖 使用說明</a><a id="tourLink" title="逐步聚光介紹各功能（快速鍵 ?）">✨ 導覽</a><a data-help="steps">📘 操作步驟</a><a data-help="about">ℹ 關於對勘室</a><a data-help="cite">❝ 引用</a><label class="langpick" title="語言／言語／Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><select id="langSel" aria-label="Language"><option value="zh">中</option><option value="ja">日</option><option value="en">英</option><option value="de">德</option><option value="fr">法</option></select></label></div>
+  <div class="hlinks"><a href="guide/" target="_blank" rel="noopener" title="圖解使用說明（中文・日本語・English）">📖 使用說明</a><a id="tourLink" title="逐步聚光介紹各功能（快速鍵 ?）">✨ 導覽</a><a data-help="steps" hidden>📘 操作步驟</a><a data-help="about">ℹ 關於對勘室</a><a data-help="cite">❝ 引用</a><label class="langpick" title="語言／言語／Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><select id="langSel" aria-label="Language"><option value="zh">中</option><option value="ja">日</option><option value="en">英</option><option value="de">德</option><option value="fr">法</option></select></label></div>
  </div>
 </header>
 
@@ -2572,7 +2572,7 @@ function citeText(kind){const a=ABOUT;const v=APP_VERSION;const d=new Date();
 function openHelp(tab){let d=document.getElementById("helpDlg");if(d)d.remove();d=document.createElement("dialog");d.id="helpDlg";d.className="cddlg helpdlg";
  const HL=LANG!=="zh"?HELP_I18N[LANG]:null;const a=ABOUT;const link=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t||u)}</a>`:"";
  const links=[["GitHub",a.github],["程式碼",a.repo],["網站",a.site],["ORCID",a.orcid],["個人網站",a.homepage],["Email",a.email&&("mailto:"+a.email)]].filter(x=>x[1]).map(([t,u])=>`<li>${t}：${link(u,u.replace(/^mailto:/,""))}</li>`).join("");
- d.innerHTML=`<div class="hdtabs"><button data-t="steps">操作步驟</button><button data-t="about">關於對勘室</button><button data-t="cite">引用與連結</button><span style="flex:1"></span><button data-t="x" title="關閉（Esc）">✕</button></div>
+ d.innerHTML=`<div class="hdtabs"><button data-t="steps" hidden>操作步驟</button><button data-t="about">關於對勘室</button><button data-t="cite">引用與連結</button><span style="flex:1"></span><button data-t="x" title="關閉（Esc）">✕</button></div>
  <section data-p="steps"><h3>操作步驟</h3>${exGallery()}<ol class="hsteps">${(HL?HL.steps:HELP_STEPS).map(([t,x])=>`<li><b>${t}</b><span>${x}</span></li>`).join("")}</ol>
   <p class="hnote">${HL?HL.tour:"想看各功能在畫面上的位置，可按側欄「查詢與說明」→「✨ 導覽」。"}</p></section>
  <section data-p="about">${HL?HL.about+`<p class="hnote">v${APP_VERSION}・${esc(a.authorEn)}（${esc(a.author)}）</p></section><section data-p="aboutzh" hidden>`:""}<h3>對勘室｜CollateDesk</h3><p class="hsub">字級書影對勘工作臺 — <i>Character-Level Textual Collation with Source Images</i></p>
@@ -2589,7 +2589,7 @@ function openHelp(tab){let d=document.getElementById("helpDlg");if(d)d.remove();
  const show=t=>{d.querySelectorAll("section").forEach(s=>s.hidden=s.dataset.p!==t);d.querySelectorAll(".hdtabs [data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t));};
  d.querySelector(".hdtabs").onclick=e=>{const t=e.target.dataset&&e.target.dataset.t;if(!t)return;if(t==="x"){d.close();return;}show(t);};
  d.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(citeText(b.dataset.copy));b.textContent="✓ 已複製";setTimeout(()=>b.textContent="📋 複製",1500);}catch(e){}});
- d.addEventListener("close",()=>d.remove());show(tab||"steps");d.showModal();
+ d.addEventListener("close",()=>d.remove());show(tab&&tab!=="steps"?tab:"about");d.showModal();
  try{localStorage.setItem("bikan_seenHelp","1");}catch(e){}}
 {const v=document.getElementById("appVer");if(v)v.textContent="v"+APP_VERSION+"・資料只存在本機";}
 document.querySelectorAll("[data-help]").forEach(a=>a.onclick=e=>{e.preventDefault();openHelp(a.dataset.help);});
@@ -4187,7 +4187,7 @@ function hoDlg(){let d=document.getElementById("hoDlg");
 {const hb=document.getElementById("hoBtn");if(hb)hb.onclick=hoDlg;}
 
 /* ---------- 功能導覽（聚光逐步說明） ----------
- * 按工具列「✨ 導覽」或鍵盤 ? 開始；↑ ↓ 換步（← → 留給簡報換頁）、Esc 結束、點暗處＝下一步。
+ * 按工具列「✨ 導覽」或鍵盤 ? 開始；← → 換步（↑ ↓ 也可以）、Esc 結束、點暗處＝下一步。
  * 步驟只是下面這個陣列，改文字、增刪、調順序都在這裡：
  *   el    = 要聚光的元素（CSS 選擇器；null＝置中卡片、不聚光）
  *   title / text = 卡片標題與說明（text 可含 <b>）
@@ -4229,7 +4229,7 @@ const TOUR_STEPS=[
 (function(){
  const S=TOUR_STEPS;let i=-1,openedCmp=false,rafId=0;
  const root=document.createElement("div");root.id="tour";
- root.innerHTML='<div id="tourBg"></div><div id="tourHole"></div><div id="tourCard"><div class="tn"></div><h4></h4><p></p><div class="tb"><button class="x" id="tourEnd">結束</button><span class="sp"></span><button id="tourPrev">← 上一步</button><button class="go" id="tourNext">下一步 →</button></div><div class="tk"><kbd>↑</kbd> <kbd>↓</kbd> 換步　<kbd>Esc</kbd> 結束　點暗處＝下一步　<kbd>←</kbd> <kbd>→</kbd> 換簡報頁</div></div>';
+ root.innerHTML='<div id="tourBg"></div><div id="tourHole"></div><div id="tourCard"><div class="tn"></div><h4></h4><p></p><div class="tb"><button class="x" id="tourEnd">結束</button><span class="sp"></span><button id="tourPrev">← 上一步</button><button class="go" id="tourNext">下一步 →</button></div><div class="tk"><kbd>←</kbd> <kbd>→</kbd> 換步　<kbd>Esc</kbd> 結束　點暗處＝下一步</div></div>';
  document.body.appendChild(root);
  const hole=root.querySelector("#tourHole"),card=root.querySelector("#tourCard"),bg=root.querySelector("#tourBg");
  const cmp=()=>document.getElementById("compare");
@@ -4264,8 +4264,8 @@ const TOUR_STEPS=[
  root.querySelector("#tourNext").onclick=()=>{autoStop();show(i+1);};root.querySelector("#tourPrev").onclick=()=>{autoStop();show(i-1);};root.querySelector("#tourEnd").onclick=end;bg.onclick=()=>{autoStop();show(i+1);};
  document.addEventListener("keydown",e=>{if(i<0){const tg=(e.target.tagName||"").toLowerCase();if(e.key==="?"&&tg!=="input"&&tg!=="textarea"&&!e.ctrlKey&&!e.metaKey){start();e.preventDefault();}return;}
   if(e.key==="Escape"){end();e.preventDefault();e.stopImmediatePropagation();}
-  else if(e.key==="ArrowDown"||e.key==="Enter"){autoStop();show(i+1);e.preventDefault();e.stopImmediatePropagation();}
-  else if(e.key==="ArrowUp"){autoStop();show(i-1);e.preventDefault();e.stopImmediatePropagation();}},true);
+  else if(e.key==="ArrowRight"||e.key==="ArrowDown"||e.key==="Enter"){autoStop();show(i+1);e.preventDefault();e.stopImmediatePropagation();}
+  else if(e.key==="ArrowLeft"||e.key==="ArrowUp"){autoStop();show(i-1);e.preventDefault();e.stopImmediatePropagation();}},true);
  addEventListener("resize",()=>{if(i>=0){cancelAnimationFrame(rafId);rafId=requestAnimationFrame(place);}});
  addEventListener("scroll",()=>{if(i>=0){cancelAnimationFrame(rafId);rafId=requestAnimationFrame(place);}},true);
  const btn=document.getElementById("tourBtn");if(btn)btn.onclick=start;
