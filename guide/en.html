@@ -55,7 +55,7 @@ html{scroll-padding-top:64px}
    <dt>GitHub</dt><dd><a href="https://github.com/wanchunchiu/CollateDesk">https://github.com/wanchunchiu/CollateDesk</a></dd>
   </dl>
   <div class="acts">
-   <a class="btn p" href="https://wanchunchiu.github.io/CollateDesk/">Open CollateDesk</a>
+   <a class="btn p" href="https://wanchunchiu.github.io/CollateDesk/" target="_top">Open CollateDesk</a>
    <a class="btn g" href="#feat">Features</a><a class="btn g" href="#res">Results</a><a class="btn g" href="#steps">How to use</a>
   </div>
   <figure><button class="shot" data-src="img/a_vg.webp" aria-label="Enlarge the branch-graph animation"><img src="img/a_vg.webp" alt="Branch graph of the Shijia fangzhi preface unfolding character by character" width="1200" height="653"></button>
@@ -285,6 +285,7 @@ table.t{width:100%;border-collapse:collapse;background:var(--card);border-radius
 <div id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button aria-label="Close">×</button></div>
 <script>
 {
+ try{if(window.top!==window.self){const o=document.querySelector('.hero .btn.p');if(o)o.remove();}}catch(e){}
  new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
  for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
  const lb=document.getElementById('lb'),im=lb.querySelector('img');let back=null;
