@@ -698,7 +698,7 @@ body.tx-washi,body.tx-washi header{background-color:oklch(from var(--paper) calc
  <div>
   <h1 class="t1">對勘室｜CollateDesk</h1>
   <div class="tagline" style="margin:2px 0 6px;color:oklch(from var(--accent) calc(l - 0.049) max(0, calc(c - 0.039)) calc(h + 15.6));font-size:15px;letter-spacing:.08em">字級書影對勘工作臺<span style="display:block;font-size:12px;letter-spacing:.02em;color:oklch(from var(--muted) calc(l + 0.031) max(0, calc(c + 0.014)) calc(h - 2.8));font-style:italic">Character-Level Textual Collation with Source Images</span><span id="appVer" style="color:oklch(from var(--muted) calc(l + 0.031) max(0, calc(c + 0.014)) calc(h - 2.8));display:block;margin-top:3px;font-size:12px;letter-spacing:.02em" title="資料只存在這個瀏覽器裡；請定期備份全部專案"></span></div>
-  <div class="hlinks"><a href="guide/" data-guide title="圖解使用說明（中文・日本語・English）">📖 使用說明</a><a id="tourLink" title="逐步聚光介紹各功能（快速鍵 ?）">✨ 導覽</a><a data-help="steps" hidden>📘 操作步驟</a><a data-help="about">ℹ 關於</a><a data-help="cite">❝ 引用</a><label class="langpick" title="語言／言語／Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><select id="langSel" aria-label="Language"><option value="zh">中</option><option value="ja">日</option><option value="en">英</option><option value="de">德</option><option value="fr">法</option></select></label></div>
+  <div class="hlinks"><a href="guide/" data-guide title="圖解使用說明（中文・日本語・English）">📖 使用說明</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSeVPgktsHP-grjbzNFtUXREPzEPAm9QZD0APfFkjrxhn0GCgg/viewform" target="_blank" rel="noopener" title="意見回饋表單（Google 表單）">💬 意見回饋</a><a id="tourLink" title="逐步聚光介紹各功能（快速鍵 ?）">✨ 導覽</a><a data-help="steps" hidden>📘 操作步驟</a><a data-help="about">ℹ 關於</a><a data-help="cite">❝ 引用</a><label class="langpick" title="語言／言語／Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><select id="langSel" aria-label="Language"><option value="zh">中</option><option value="ja">日</option><option value="en">英</option><option value="de">德</option><option value="fr">法</option></select></label></div>
  </div>
 </header>
 
@@ -2627,6 +2627,7 @@ v0.9.0・資料只存在本機|v0.9.0・データはこの端末にのみ保存|
 依併用順序|並記順に従う|By sigla order|Nach Siglenfolge|Selon l’ordre des sigles
 版本多者在前|版本の多い順|Most witnesses first|Meiste Zeugen zuerst|Plus de témoins d’abord
 📖 使用說明|📖 使い方|📖 User guide|📖 Anleitung|📖 Guide
+💬 意見回饋|💬 ご意見|💬 Feedback|💬 Feedback|💬 Avis
 考證札記|考証札記|Research notes|Forschungsnotizen|Notes de recherche
 ＋ 新專案|＋ 新規プロジェクト|＋ New project|＋ Neues Projekt|＋ Nouveau projet
 新增一個對勘專案（另一個文本）|新しい対勘プロジェクト（別の本文）を作成|Create a new collation project (another text)|Neues Kollationsprojekt anlegen (anderer Text)|Créer un nouveau projet de collation (autre texte)
@@ -3007,7 +3008,7 @@ const HELP_I18N={
  <h4>Fonctions principales</h4><ul><li>Découpage automatique des caractères (bloc → ligne → caractère) avec correction cadre par cadre</li><li>Alignement sur le texte de base par ordre de lecture et ancres</li><li>Marquage des variantes, formes variantes, fautes, omissions, ajouts et types personnalisés</li><li>Tableau comparatif, brouillons d'apparat, graphe des branches ; export vers Word, PDF, SVG</li><li>Fiche des versions (date, type, lieu de conservation…), passage à la section suivante, sauvegarde complète</li></ul>
  <h4>Où sont vos données</h4><p>Tous les projets, images et notes restent dans votre propre navigateur et ne sont jamais envoyés en ligne. Sauvegardez régulièrement tous les projets. La collation fonctionne hors ligne ; les boutons des sites de référence demandent une connexion.</p>
  <h4>Configuration recommandée</h4><p>Ordinateur de bureau ou portable avec Chrome ou Edge, largeur d'écran d'au moins 1280 px. Safari et Firefox fonctionnent mais ne peuvent pas enregistrer automatiquement dans un fichier, et Safari peut effacer les données du site après 7 jours sans utilisation.</p>`}};
-const ICO_P={copy:'<rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5.5A1.5 1.5 0 0 1 6.5 4H15"/>',
+const ICO_P={chat:'<path d="M20 12.5a7.5 7.5 0 0 1-11 6.6L4 20l1-4.3A7.5 7.5 0 1 1 20 12.5z"/><path d="M9 11h6M9 14h4"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5.5A1.5 1.5 0 0 1 6.5 4H15"/>',
  save:'<path d="M5 3.5h11l3 3V20a.5.5 0 0 1-.5.5h-13A.5.5 0 0 1 5 20z"/><path d="M8.5 3.5v5h6.5v-5M8 20.5v-7h8v7"/>',
  book:'<path d="M5 5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 0 2 2h12v-4"/>',
  openbook:'<path d="M12 6.5C10 5 7 4.5 4 4.5v13.5c3 0 6 .5 8 2 2-1.5 5-2 8-2V4.5c-3 0-6 .5-8 2zM12 6.5V20"/>',
@@ -3030,7 +3031,7 @@ const ICO_P={copy:'<rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M
  star:'<path d="M12 3.5l2.6 5.4 5.9.9-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9-4.3-4.1 5.9-.9z"/>',
  x:'<path d="M6 6l12 12M18 6L6 18"/>',play:'<path d="M7 5l11 7-11 7z"/>',pause:'<path d="M8 5v14M16 5v14"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
  camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'};
-const ICO_MAP=[["❚❚","pause"],["📋","copy"],["💾","save"],["📘","book"],["📖","openbook"],["ℹ","info"],["⏭","next"],["✨","compass"],["🌿","branch"],["📄","doc"],["🔗","link"],["❝","quote"],["🔍","search"],["🔎","search"],["🏷","tag"],["📥","down"],["⬇","down"],["📝","edit"],["✎","edit"],["🖨","print"],["↩","undo"],["↶","undo"],["↻","refresh"],["↺","refresh"],["⬍","splitv"],["⬌","splith"],["★","star"],["✕","x"],["▶","play"],["✓","check"],["📷","camera"]];
+const ICO_MAP=[["❚❚","pause"],["📋","copy"],["💾","save"],["📘","book"],["📖","openbook"],["ℹ","info"],["⏭","next"],["✨","compass"],["🌿","branch"],["📄","doc"],["🔗","link"],["❝","quote"],["🔍","search"],["🔎","search"],["🏷","tag"],["📥","down"],["⬇","down"],["📝","edit"],["✎","edit"],["🖨","print"],["↩","undo"],["↶","undo"],["↻","refresh"],["↺","refresh"],["⬍","splitv"],["⬌","splith"],["★","star"],["✕","x"],["▶","play"],["✓","check"],["📷","camera"],["💬","chat"]];
 const ICO_RE=new RegExp("("+ICO_MAP.map(x=>x[0]).join("|")+")\\uFE0F?","g");
 function icoStrip(t){return t.replace(ICO_RE,"").replace(/\s{2,}/g," ").trim();}
 function icoSvg(k,side){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("class","ic ici"+(side?" "+side:""));s.setAttribute("width","18");s.setAttribute("height","18");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("fill","none");s.setAttribute("stroke","currentColor");s.setAttribute("stroke-width","1.7");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");s.setAttribute("aria-hidden","true");s.innerHTML=ICO_P[k];return s;}
