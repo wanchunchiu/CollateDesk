@@ -77,6 +77,15 @@ table.mx td.tlack{background:repeating-linear-gradient(45deg,oklch(from var(--pa
 .exw button{font-size:10px;border:none;background:none;color:oklch(from var(--muted) calc(l - 0.062) max(0, calc(c + 0.057)) calc(h + 0.3));cursor:pointer;padding:0 2px}
 .lackmark{font-size:15px;color:oklch(from var(--diff) calc(l + 0.044) max(0, calc(c - 0.090)) calc(h + 0.0));font-weight:700;padding:8px 0 4px;text-align:center}
 .refin{width:42px;font-size:24px;text-align:center;border:none;background:transparent;color:var(--accent);font-family:inherit}
+.memob{cursor:pointer;display:inline-flex;vertical-align:-3px;margin-left:2px;color:oklch(from var(--muted) l c h / .45)}.memob:hover{color:var(--accent)}.memob.has{color:var(--accent)}
+#magMemo.has{background:var(--accent);color:var(--paper)}
+dialog.memodlg{width:min(560px,94vw)}dialog.memodlg textarea{width:100%;min-height:150px;font:inherit;font-size:15px;line-height:1.7;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);box-sizing:border-box;resize:vertical}
+dialog.memodlg .mmeta{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+dialog.memolist{width:min(760px,96vw)}dialog.memolist ol{list-style:none;margin:0;padding:0;max-height:62vh;overflow:auto}
+dialog.memolist li{display:grid;grid-template-columns:7.5em 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+dialog.memolist li .mpos{font-size:13px;color:var(--muted);line-height:1.5}dialog.memolist li .mpos b{display:block;font-size:22px;color:var(--accent);font-weight:600}
+dialog.memolist li textarea{width:100%;min-height:58px;font:inherit;font-size:14.5px;line-height:1.65;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--paper);color:var(--ink);box-sizing:border-box;resize:vertical}
+dialog.memolist .mempty{padding:24px 0;color:var(--muted);text-align:center}
 .zib{cursor:pointer;font-size:12px;color:oklch(from var(--accent) calc(l - 0.001) max(0, calc(c - 0.068)) calc(h + 28.1));user-select:none}
 .readin{width:90%;font-size:15px;text-align:center;border:1px solid oklch(from var(--paper) calc(l - 0.080) max(0, calc(c - 0.008)) calc(h + 0.0));border-radius:3px;font-family:inherit;background:#fff}
 table.mx td.appcell{background:oklch(from var(--paper) calc(l + 0.016) max(0, calc(c - 0.002)) calc(h - 12.5));min-width:48px;font-size:14px;border-right:1px solid oklch(from var(--gold) calc(l + 0.011) max(0, calc(c - 0.046)) calc(h + 8.1));text-align:center}
@@ -692,6 +701,7 @@ body.tx-washi,body.tx-washi header{background-color:oklch(from var(--paper) calc
  <button class="btn" id="expProj">匯出專案</button>
  <button class="btn" id="backupAllBtn" title="把所有專案（含頁圖、字框、校勘）存成一個備份檔；換電腦或換瀏覽器時用「匯入專案」還原">💾 備份全部專案</button>
  <span id="backupStat" hidden></span><span style="flex:1 1 0"></span>
+ <button class="btn" id="memoListBtn" style="flex:none" title="考證札記：對照或切字時隨手寫下的筆記，依底本字序列出，可修改、匯出"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10l4 4V20.5H5z"/><path d="M15 3.5v4h4"/><path d="M8.5 12h7M8.5 15.5h5"/></svg>考證札記</button>
  <button class="btn go" id="genVg" style="flex:none" title="直接打開異文分支圖（會先整理對照表）">🌿 分支圖</button>
  <button class="btn go" id="genCmp" style="flex:none" title="把所有版本依底本字序排成對照表">對照表 ▶</button>
 </div>
@@ -828,6 +838,7 @@ body.tx-washi,body.tx-washi header{background-color:oklch(from var(--paper) calc
   <button class="btn" id="magGrow" title="框放大（四邊各外擴 2px）"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <button class="btn" id="magShrink" title="框縮小（四邊各內縮 2px）"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
   <button class="btn" id="magSplit" title="切半（直書上下切、橫書左右切）"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3.5" width="12" height="17" rx="1.5"/><path d="M3 12h18" stroke-dasharray="2.5 2"/></svg></button>
+  <button class="btn" id="magMemo" title="考證札記：替這個字寫筆記（快速鍵 N）"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10l4 4V20.5H5z"/><path d="M15 3.5v4h4"/><path d="M8.5 12h7M8.5 15.5h5"/></svg></button>
   <button class="btn" id="magDel" title="刪除此框"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg></button>
  </div>
  <div id="magRef" title="查這個字：有填「實際字」就查實際字，否則查底本字"></div>
@@ -892,6 +903,7 @@ body.tx-washi,body.tx-washi header{background-color:oklch(from var(--paper) calc
    <button class="btn" id="taishoBtn" title="貼上 CBETA 複製的引文與 [n] 校勘註，顯示在「大正校勘」欄">📥 大正校勘</button>
    <button class="btn" id="colBtn">📝 匯出校勘記</button>
   </span></span>
+  <button class="btn" id="memoListBtn2" title="考證札記：依底本字序列出全部筆記"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10l4 4V20.5H5z"/><path d="M15 3.5v4h4"/><path d="M8.5 12h7M8.5 15.5h5"/></svg>考證札記</button>
   <button class="btn" id="vgBtn" title="把各版異文畫成分支圖（同的合一、異的分岔）">🌿 分支圖</button>
   <button class="btn" id="openAll">開啟全部圖版</button>
   <span class="cmenu"><button class="btn" data-cm="exp">⬇ 匯出 ▾</button><span class="cmbody" id="cm_exp">
@@ -1636,7 +1648,7 @@ async function drawMag(){const mag=document.getElementById("mag");const sel=find
  magReg={sx,sy,s,pi:sel.pi,bi:sel.bi};drawMagOverlay();
  const pidx=computeMap(active).piByKey[sel.pi+"_"+sel.bi],chars=passageChars();
  const ek=computeMap(active).extraByKey[sel.pi+"_"+sel.bi];
- updateMagRef();document.getElementById("magInfo").textContent=b.extra?("衍字（在第"+(ek+1)+"字「"+(chars[ek]||"")+"」下）"):(pidx>=0&&pidx<chars.length)?("第"+(pidx+1)+"字 "+chars[pidx]):"";}
+ updateMagRef();magMemoMark();document.getElementById("magInfo").textContent=b.extra?("衍字（在第"+(ek+1)+"字「"+(chars[ek]||"")+"」下）"):(pidx>=0&&pidx<chars.length)?("第"+(pidx+1)+"字 "+chars[pidx]):"";}
 function brk(c,x,y,L){const dx=c.indexOf("l")>=0?1:-1,dy=c.indexOf("t")>=0?1:-1;return `M ${x} ${y+dy*L} L ${x} ${y} L ${x+dx*L} ${y}`;}   // 四角「」把手
 function drawMagOverlay(){if(!magReg)return;const svg=document.getElementById("magSvg");if(!magShowBox){svg.innerHTML="";bindMag(svg);return;}const pg=state.versions[active].pages[magReg.pi];if(!pg||!pg.boxes[magReg.bi]){svg.innerHTML="";return;}const b=pg.boxes[magReg.bi];
  const bx=(b.x-magReg.sx)*magReg.s,by=(b.y-magReg.sy)*magReg.s,bw=b.w*magReg.s,bh=b.h*magReg.s;
@@ -2031,7 +2043,7 @@ async function renderCompare(){const cell=+document.getElementById("cellW").valu
  h+=exK.map(k=>EXH[k]+`<div class="thr" data-ck="x:${k}"><span class="grip" draggable="true" data-dk="x:${k}" title="拖曳可調換順序">⋮⋮</span>${EXN[k]}</div><button class="thx" data-hidex="${k}" title="收起這一欄（可從「欄位▾」叫回來）">－</button></th>`).join('')+'</tr></thead><tbody>';
  for(let r=0;r<chars.length;r++){const isv=VARIANTS[chars[r]]?" varr":"";
   h+=`<tr data-r="${r}" class="${isXGSZ()?isv.trim():""}"><td class="r">${r+1}</td>`;
-  h+=`<td class="ref"><input class="refin" data-r="${r}" maxlength="2" value="${chars[r]}"><span class="zib" data-c="${chars[r]}" title="到 zi.tools 查此字">🔎</span></td>`;
+  h+=`<td class="ref"><input class="refin" data-r="${r}" maxlength="2" value="${chars[r]}"><span class="zib" data-c="${chars[r]}" title="到 zi.tools 查此字">🔎</span>${memoChip(r)}</td>`;
   for(const [s] of vs){h+=`<td data-cell="${s}_${r}" style="width:${cell}px"></td>`;}
   const ec={};
   ec.br='<td class="brcell"></td>';
@@ -2050,6 +2062,7 @@ async function renderCompare(){const cell=+document.getElementById("cellW").valu
  body.querySelectorAll("button.thx[data-hide]").forEach(b=>b.onclick=e=>{e.stopPropagation();state.hiddenSigs=state.hiddenSigs||{};state.hiddenSigs[b.dataset.hide]=true;save();reCmp();});
  {const nh=SIGS.filter(([x])=>state.hiddenSigs&&state.hiddenSigs[x]).length;const cb=document.getElementById("colSelBtn");if(cb)cb.textContent=nh?`欄位▾（收起 ${nh}）`:"欄位▾";}
  body.querySelectorAll('input.refin').forEach(inp=>{inp.onchange=()=>setBaseChar(+inp.dataset.r,inp.value);inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)inp.blur();};});
+ body.querySelectorAll('span.memob').forEach(m=>m.onclick=e=>{e.stopPropagation();openMemo(+m.dataset.r);});
  body.querySelectorAll('span.zib').forEach(z=>z.onclick=()=>{const c=z.dataset.c;if(c)window.open('https://zi.tools/zi/'+encodeURIComponent(c),'_blank');});
  body.querySelectorAll('input.readin').forEach(inp=>{inp.oninput=()=>{state.readings=state.readings||{};if(inp.value)state.readings[+inp.dataset.r]=inp.value;else delete state.readings[+inp.dataset.r];save();};});
  body.querySelectorAll('input.notein').forEach(inp=>{inp.oninput=()=>{state.notes=state.notes||{};const r=+inp.dataset.r;if(inp.value)state.notes[r]=inp.value;else delete state.notes[r];save();};});
@@ -2271,6 +2284,44 @@ function downloadJSON(obj,fname){const blob=new Blob([JSON.stringify(obj)],{type
 function curProjName(){const m=projMeta.find(p=>p.id===curProj);return m?m.name:"專案";}
 function exportCurrent(){downloadJSON(state,"對勘室_"+safeName(curProjName())+"_"+ymd()+".json");}
 function nextSegName(n){const m=String(n).match(/^(.*?)[・·]?(?:段)?(\d+)$/);if(m&&m[1])return m[1].replace(/[・·]$/,"")+"・"+(+m[2]+1);return n+"・2";}
+const MEMO_IC='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10l4 4V20.5H5z"/><path d="M15 3.5v4h4"/><path d="M8.5 12h7M8.5 15.5h5"/></svg>';
+function memoGet(r){return (state.memos&&state.memos[r])||"";}
+function memoSet(r,t){state.memos=state.memos||{};if(String(t).trim())state.memos[r]=t;else delete state.memos[r];save();memoRefresh(r);}
+function memoChip(r){const t=memoGet(r);return `<span class="memob${t?" has":""}" data-r="${r}" title="${t?esc(t.slice(0,120)):"寫考證札記"}">${MEMO_IC}</span>`;}
+function memoRefresh(r){document.querySelectorAll(`span.memob[data-r="${r}"]`).forEach(m=>{const t=memoGet(r);m.classList.toggle("has",!!t);m.title=t?t.slice(0,120):"寫考證札記";});magMemoMark();
+ const L=document.getElementById("memoListDlg");if(L&&L.open&&!L.contains(document.activeElement))renderMemoList(L);}
+function magMemoRow(){const sel=findSel();if(!sel)return null;const k=sel.pi+"_"+sel.bi,m=computeMap(active);const b=state.versions[active].pages[sel.pi].boxes[sel.bi];
+ const r=b.extra?m.extraByKey[k]:m.piByKey[k];return (r!=null&&r>=0&&r<passageChars().length)?r:null;}
+function magMemoMark(){const b=document.getElementById("magMemo");if(!b)return;const r=magMemoRow();b.classList.toggle("has",r!=null&&!!memoGet(r));b.disabled=r==null;}
+function openMemo(r,sig){const chars=passageChars();if(r==null||r<0||r>=chars.length)return;
+ document.getElementById("memoDlg")?.remove();const d=document.createElement("dialog");d.className="cddlg memodlg";d.id="memoDlg";
+ const cur=memoGet(r),pre=(!cur&&sig)?`〔${sig}〕`:"";
+ d.innerHTML=`<h3 style="margin:0">考證札記・第${r+1}字「${esc(chars[r])}」</h3><p class="mmeta">寫下這個字的考證、疑點或待查事項；隨打隨存，依底本字序收在「考證札記」裡。</p>
+ <textarea id="memoTa" placeholder="例：〔再〕此字右半補刻，墨色較淡；待查高麗初雕本。">${esc(cur||pre)}</textarea>
+ <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="memoDel"${cur?"":" disabled"}>刪除這則</button><span style="flex:1"></span><button class="btn" id="memoAll">看全部札記</button><button class="btn go" id="memoOk">完成</button></div>`;
+ document.body.appendChild(d);const ta=d.querySelector("#memoTa");
+ ta.oninput=()=>{memoSet(r,ta.value===pre?"":ta.value);d.querySelector("#memoDel").disabled=!memoGet(r);};
+ d.querySelector("#memoDel").onclick=()=>{if(!confirm(`刪除第${r+1}字「${chars[r]}」的考證札記？`))return;memoSet(r,"");d.close();};
+ d.querySelector("#memoOk").onclick=()=>d.close();d.querySelector("#memoAll").onclick=()=>{d.close();openMemoList();};
+ d.addEventListener("close",()=>d.remove());d.showModal();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);}
+function memoText(){const chars=passageChars(),m=state.memos||{};return Object.keys(m).map(Number).filter(r=>!isNaN(r)&&String(m[r]).trim()).sort((a,b)=>a-b)
+ .map(r=>`第${r+1}字「${chars[r]||"？"}」\n${m[r].trim()}`).join("\n\n");}
+function renderMemoList(d){const chars=passageChars(),m=state.memos||{};const rs=Object.keys(m).map(Number).filter(r=>!isNaN(r)&&String(m[r]).trim()).sort((a,b)=>a-b);
+ const ol=d.querySelector("ol");ol.innerHTML=rs.length?rs.map(r=>`<li><div class="mpos"><b>${esc(chars[r]||"？")}</b>第${r+1}字</div><textarea data-r="${r}">${esc(m[r])}</textarea></li>`).join("")
+  :`<div class="mempty">還沒有札記。在對照表「文」欄點筆記圖示，或在放大鏡按筆記鈕，就能替那個字寫下考證。</div>`;
+ ol.querySelectorAll("textarea").forEach(t=>t.oninput=()=>memoSet(+t.dataset.r,t.value));
+ d.querySelector("#mlCount").textContent=rs.length?`${rs.length} 則`:"";}
+function openMemoList(){document.getElementById("memoListDlg")?.remove();const d=document.createElement("dialog");d.className="cddlg memolist";d.id="memoListDlg";
+ d.innerHTML=`<div style="display:flex;align-items:baseline;gap:10px"><h3 style="margin:0">考證札記</h3><span id="mlCount" class="mmeta" style="color:var(--muted);font-size:13px"></span><span style="flex:1"></span><button class="btn" id="mlCopy">複製全部</button><button class="btn" id="mlDl">下載 .txt</button><button class="btn" id="mlClose">關閉</button></div>
+ <p style="font-size:12.5px;color:var(--muted);margin:4px 0 6px">依底本字序排列；直接在框裡修改會自動存。清空一則的文字就是刪除。</p><ol></ol>`;
+ document.body.appendChild(d);renderMemoList(d);
+ d.querySelector("#mlClose").onclick=()=>d.close();
+ d.querySelector("#mlCopy").onclick=async()=>{try{await navigator.clipboard.writeText(memoText());cdToast("已複製全部考證札記");}catch(e){alert("無法複製："+e);}};
+ d.querySelector("#mlDl").onclick=()=>{const t=memoText();if(!t){cdToast("還沒有札記");return;}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([`《${curProjName()}》考證札記\n\n`+t+"\n"],{type:"text/plain;charset=utf-8"}));a.download=`${curProjName()}_考證札記_${ymd()}.txt`;a.click();};
+ d.addEventListener("close",()=>d.remove());d.showModal();}
+document.getElementById("memoListBtn").onclick=openMemoList;document.getElementById("memoListBtn2").onclick=openMemoList;
+document.getElementById("magMemo").onclick=()=>{const r=magMemoRow();if(r==null){cdToast("這個框還沒對到底本字序，先設段落起點");return;}openMemo(r,active);};
+document.addEventListener("keydown",e=>{if((e.key==="n"||e.key==="N")&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector("dialog[open]")&&document.getElementById("mag").style.display==="block"){const r=magMemoRow();if(r!=null){e.preventDefault();openMemo(r,active);}}});
 function cdDialog(html){return new Promise(res=>{const d=document.createElement("dialog");d.className="cddlg";d.innerHTML=html;document.body.appendChild(d);
  d.addEventListener("close",()=>{const r=d.returnValue==="ok"?d:null;res(r);setTimeout(()=>d.remove(),0);});
  d.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>d.close(b.dataset.r));d.showModal();const f=d.querySelector("input[type=text]");if(f){f.focus();f.select();}});}
@@ -2459,6 +2510,7 @@ v0.9.0・資料只存在本機|v0.9.0・データはこの端末にのみ保存|
 專案|プロジェクト|Project|Projekt|Projet
 切換不同文本的對勘專案|対勘プロジェクトを切り替え|Switch collation project|Kollationsprojekt wechseln|Changer de projet de collation
 複製|複製|Duplicate|Duplizieren|Dupliquer
+考證札記|考証札記|Research notes|Forschungsnotizen|Notes de recherche
 ＋ 新專案|＋ 新規プロジェクト|＋ New project|＋ Neues Projekt|＋ Nouveau projet
 新增一個對勘專案（另一個文本）|新しい対勘プロジェクト（別の本文）を作成|Create a new collation project (another text)|Neues Kollationsprojekt anlegen (anderer Text)|Créer un nouveau projet de collation (autre texte)
 改名|名前を変更|Rename|Umbenennen|Renommer
@@ -3820,7 +3872,7 @@ function shiftIdx(at,delta){if(!delta)return;const del=delta<0?-delta:0;
  SIGS.forEach(([s])=>{const v=state.versions[s];if(!v)return;v.trans=mvKeys(v.trans);
   if(v.start!=null){const m=mp((v.start||1)-1);v.start=(m==null?at:m)+1;}
   (v.pages||[]).forEach(pg=>(pg.boxes||[]).forEach(b=>{if(b.anchor!=null&&b.anchor>=0){const m=mp(b.anchor);b.anchor=m==null?at:m;}}));});
- state.readings=mvKeys(state.readings);state.notes=mvKeys(state.notes);if(state.rowOn)state.rowOn=mvKeys(state.rowOn);
+ state.readings=mvKeys(state.readings);state.notes=mvKeys(state.notes);state.memos=mvKeys(state.memos);if(state.rowOn)state.rowOn=mvKeys(state.rowOn);
  (state.places||[]).forEach(p=>{if(p.a==null)return;const m=mp(p.a);p.a=m==null?at:m;const e=p.b<=at?p.b:(delta>0?p.b+delta:Math.max(at,p.b+delta));p.b=Math.max(p.a+1,e);});
  if(state.kd&&state.kd.segs){const ma=r=>{const m=mp(r);return m==null?at:m;};   // 區間端點
   const mb=b=>b<=at?b:(delta>0?b+delta:Math.max(at,b+delta));
