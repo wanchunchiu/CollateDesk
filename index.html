@@ -87,6 +87,8 @@ dialog.nfdlg{width:min(720px,95vw)}.nfdlg .nfm{font-size:12.5px;color:var(--mute
 .nfdlg .nfo{margin:2px 0 12px}.nfdlg .nfchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.nfdlg .nfchip{cursor:grab;padding:3px 10px;border:1px solid var(--accent);border-radius:6px;font-size:15px;background:var(--paper);user-select:none}.nfdlg .nfchip.ov{background:var(--accent);color:var(--paper)}.nfdlg .nfchips.same .nfchip{border-color:var(--line)}
 .nfdlg .nft{display:grid;gap:6px;font-size:14px}.nfdlg .nft label{display:grid;grid-template-columns:5.5em 1fr;align-items:center;gap:8px}.nfdlg .nft input{font:inherit;font-size:15px;padding:4px 8px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink)}
 .nfdlg .nfv{margin-top:10px;background:oklch(from var(--paper) calc(l - 0.03) c h);border-radius:8px;padding:8px 12px}.nfdlg .nfv ol{margin:6px 0 0;padding-left:1.2em;font-size:15px;line-height:1.7}.nfdlg .nfv li span{color:var(--muted);font-size:12.5px;margin-right:8px}
+dialog.godlg{width:min(520px,94vw)}.godlg .nfm{font-size:12.5px;color:var(--muted);margin:4px 0 8px}.godlg .golist{margin:8px 0;padding-left:1.4em}.godlg .golist li{display:flex;align-items:center;gap:6px;padding:4px 0;font-size:16px}.godlg .golist li span{flex:1}.godlg .nfv{background:oklch(from var(--paper) calc(l - 0.03) c h);border-radius:8px;padding:8px 12px}
+button.ngo{font-size:13px;padding:0 5px;min-width:24px;height:24px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--muted);cursor:pointer}button.ngo.on{border-color:var(--accent);color:var(--accent)}
 dialog.memodlg{width:min(560px,94vw)}dialog.memodlg textarea{width:100%;min-height:150px;font:inherit;font-size:15px;line-height:1.7;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);box-sizing:border-box;resize:vertical}
 dialog.memodlg .mmeta{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
 dialog.memolist{width:min(760px,96vw)}dialog.memolist ol{list-style:none;margin:0;padding:0;max-height:62vh;overflow:auto}
@@ -1982,6 +1984,7 @@ function noteText(r){if(rowSet(r)===false)return '';const n=state.notes&&state.n
 function noteGhost(r){const n=state.notes&&state.notes[r];return (n!==undefined&&String(n).trim())?n:draftFor(r,true);}
 function rowOut(r){if(!_outCache){_outCache=new Set();const n=passageChars().length;for(let i=0;i<n;i++){const t=noteText(i);if(t&&String(t).trim())_outCache.add(i);}}return _outCache.has(r);}
 var _outCache=null;
+const _grpCache={};
 function draftFor(r,forceVar){const vIn=forceVar||varIn(r);const ORDER=cmpOrder().filter(x=>vgIsBase(x)||!(state.hiddenSigs&&state.hiddenSigs[x]));/*隱藏版本不列入校勘記*/const base=passageChars()[r]||'';
  if(!_cov)buildCov();
  const groups=[],idx={};let hasDiff=false;
@@ -2004,6 +2007,10 @@ function draftFor(r,forceVar){const vIn=forceVar||varIn(r);const ORDER=cmpOrder(
  if(!hasDiff&&!exTxt)return '';                   // 各版皆同底本 → 不出校
  const bi=groups.findIndex(g=>g.key===base);      // 底本字那組（=預設採用）固定放最前
  if(bi>0){const g=groups.splice(bi,1)[0];groups.unshift(g);}
+ {const F0=noteFmt(),h=groups[0]&&groups[0].key===base?1:0,rest=groups.slice(h);   // 其餘各組：先依通用規則，再依此條的手動順序
+  if(F0.grpSort==='count')rest.sort((a,b)=>b.sigs.length-a.sigs.length);
+  const man=state.grpOrd&&state.grpOrd[r];if(Array.isArray(man)&&man.length){const pos=k=>{const i=man.indexOf(k);return i<0?1e9:i;};const idx0=new Map(rest.map((g,i)=>[g,i]));rest.sort((a,b)=>pos(a.key)-pos(b.key)||idx0.get(a)-idx0.get(b));}
+  groups.splice(h,rest.length,...rest);_grpCache[r]={base,rest:rest.map(g=>({key:g.key,c:g.c,sigs:g.sigs.slice()}))};}
  let main='';
  if(hasDiff){const gs=F.listBase?groups:groups.filter(g=>g.key!==base);
   const cl=gs.map(g=>{const lack=g.key==='なし';let t=F.clause;
@@ -2015,7 +2022,7 @@ const NOTE_FMT_PRESETS={
  group:{name:'分組列出',listBase:true,prefix:'',clause:'「{字}」{版本}'},
  only:{name:'只列異本',listBase:false,prefix:'',clause:'{版本}作「{字}」'},
  base:{name:'標出底本',listBase:false,prefix:'「{底本}」，',clause:'{版本}作「{字}」'}};
-const NOTE_FMT_DEF={preset:'group',listBase:true,prefix:'',clause:'「{字}」{版本}',sep:'・',gsep:'；',ben:false,lack:'なし',ext:'「{底本}」下，{版本}有「{衍}」',end:'。',ref:true};
+const NOTE_FMT_DEF={grpSort:'order',preset:'group',listBase:true,prefix:'',clause:'「{字}」{版本}',sep:'・',gsep:'；',ben:false,lack:'なし',ext:'「{底本}」下，{版本}有「{衍}」',end:'。',ref:true};
 function noteFmt(){return Object.assign({},NOTE_FMT_DEF,state.noteFmt||{});}
 function fmtFill(t,o){return String(t||'').replace(/\{(底本|字|版本|衍)\}/g,(m,k)=>o[k]!=null?o[k]:'');}   // 句末加。＋参照字號
 function taishoReading(s,r,base){const tr=getTrans(s,r);if(tr&&tr.t==='lack')return 'なし';if(tr&&tr.c)return tr.c;
@@ -2074,7 +2081,7 @@ async function renderCompare(){const cell=+document.getElementById("cellW").valu
   {const ap=appAt(r);ec.app=`<td class="appcell" title="${ap?'大正校勘 '+ap.variant+'〔'+ap.sigla+'〕':''}">${ap?`<span style="color:#b5642a;font-weight:700">${ap.variant}</span><div style="font-size:10px;color:#9a855f">${ap.sigla}</div>`:''}</td>`;}
   ec.read=`<td class="readcell"><input class="readin" data-r="${r}" value="${state.readings[r]||''}" placeholder="音"></td>`;
   if(exK.includes('note')){const st=rowSet(r),off=st===false,nv=noteText(r);const can=off||!!draftFor(r,true)||(state.notes&&state.notes[r]!==undefined);const out=!!(nv&&String(nv).trim());
-   const pv=out?nv:(can?noteGhost(r):'');ec.note=`<td class="notecell${can&&!out?' off':''}"><div style="display:flex;gap:3px;align-items:center"><input class="notein" data-r="${r}" value="${(pv||'').replace(/"/g,'&quot;')}" placeholder="「字」版本…；「字」版本…" ${can&&!out?'disabled title="不出校（淡色＝不列入校勘記）"':''} style="flex:1">${can?`<button class="nout${out?' on':''}" data-r="${r}" title="${out?'此條出校。點一下改為不出校（校勘記、Word、匯出都不列）':'此條不出校。點一下改為出校'}">${out?'出校':'不出校'}</button>`:''}<button class="ntr" data-r="${r}" title="重生成此列草稿（捨棄手動修改）">↻</button></div></td>`;}
+   const pv=out?nv:(can?noteGhost(r):'');ec.note=`<td class="notecell${can&&!out?' off':''}"><div style="display:flex;gap:3px;align-items:center"><input class="notein" data-r="${r}" value="${(pv||'').replace(/"/g,'&quot;')}" placeholder="「字」版本…；「字」版本…" ${can&&!out?'disabled title="不出校（淡色＝不列入校勘記）"':''} style="flex:1">${can?`<button class="nout${out?' on':''}" data-r="${r}" title="${out?'此條出校。點一下改為不出校（校勘記、Word、匯出都不列）':'此條不出校。點一下改為出校'}">${out?'出校':'不出校'}</button>`:''}${(()=>{draftFor(r);const c=_grpCache[r];return c&&c.rest.length>1?`<button class="ngo${state.grpOrd&&state.grpOrd[r]?' on':''}" data-r="${r}" title="調整這一條各組讀法的先後">⇅</button>`:'';})()}<button class="ntr" data-r="${r}" title="重生成此列草稿（捨棄手動修改）">↻</button></div></td>`;}
   ec.memo=`<td class="memocell"><textarea class="memoin" data-r="${r}" rows="2" placeholder="札記">${esc(memoGet(r))}</textarea></td>`;
   h+=exK.map(k=>ec[k]).join('')+'</tr>';
   if(showExRow&&vs.some(([s])=>_ext[s]&&_ext[s][r])){h+=`<tr class="exrow" data-xr="${r}"><td class="r" title="衍字列：不佔底本字序">衍</td><td class="ref exref" title="第${r+1}字「${chars[r]}」之下">${chars[r]}下</td>`;
@@ -2087,6 +2094,7 @@ async function renderCompare(){const cell=+document.getElementById("cellW").valu
  body.querySelectorAll("button.thx[data-hide]").forEach(b=>b.onclick=e=>{e.stopPropagation();state.hiddenSigs=state.hiddenSigs||{};state.hiddenSigs[b.dataset.hide]=true;save();reCmp();});
  {const nh=SIGS.filter(([x])=>state.hiddenSigs&&state.hiddenSigs[x]).length;const cb=document.getElementById("colSelBtn");if(cb)cb.textContent=nh?`欄位▾（收起 ${nh}）`:"欄位▾";}
  body.querySelectorAll('input.refin').forEach(inp=>{inp.onchange=()=>setBaseChar(+inp.dataset.r,inp.value);inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)inp.blur();};});
+ body.querySelectorAll('button.ngo').forEach(b=>b.onclick=e=>{e.stopPropagation();openGrpOrder(+b.dataset.r);});
  body.querySelectorAll('textarea.memoin').forEach(t=>t.oninput=()=>memoSet(+t.dataset.r,t.value));
  body.querySelectorAll('span.memob').forEach(m=>m.onclick=e=>{e.stopPropagation();openMemo(+m.dataset.r);});
  body.querySelectorAll('span.zib').forEach(z=>z.onclick=()=>{const c=z.dataset.c;if(c)window.open('https://zi.tools/zi/'+encodeURIComponent(c),'_blank');});
@@ -2362,6 +2370,7 @@ function openNoteFmt(){document.getElementById("nfDlg")?.remove();const d=docume
   <label>版本之間<select data-k="sep">${O(F.sep,[["・","・（剛・七）"],["、","、（剛、七）"],["，","，（剛，七）"],[" ","空格（剛 七）"],["","不加（剛七）"]])}</select></label>
   <label>各組之間<select data-k="gsep">${O(F.gsep,[["；","；"],["，","，"],["。","。"],["　","全形空格"]])}</select></label>
   <label>脫字寫作<select data-k="lack">${O(F.lack,[["なし","なし"],["無","無（某本無）"],["脫","脫"],["闕","闕"]])}</select></label>
+  <label>其餘各組<select data-k="grpSort">${O(F.grpSort,[["order","依併用順序"],["count","版本多者在前"]])}</select></label>
   <label>句末<select data-k="end">${O(F.end,[["。","。"],["","不加"]])}</select></label>
   <label class="ck"><input type="checkbox" data-k="ben"${F.ben?" checked":""}>版本名後加「本」</label>
   <label class="ck"><input type="checkbox" data-k="ref"${F.ref?" checked":""}>附「（参照第 N 字）」</label>
@@ -2394,6 +2403,24 @@ function openNoteFmt(){document.getElementById("nfDlg")?.remove();const d=docume
  d.querySelector("#nfOk").onclick=()=>d.close();d.addEventListener("close",()=>{d.remove();{const c=document.getElementById("copyOrder");if(c)c.textContent="📋 "+cmpOrder().map(sigShort).join("・");}if(document.getElementById("compare").classList.contains("open"))renderCompare();});
  sync();d.showModal();}
 document.getElementById("noteFmtBtn").onclick=openNoteFmt;
+function openGrpOrder(r){draftFor(r);const c=_grpCache[r];if(!c)return;document.getElementById("goDlg")?.remove();
+ const d=document.createElement("dialog");d.className="cddlg godlg";d.id="goDlg";let keys=c.rest.map(g=>g.key);
+ const lab=k=>{const g=c.rest.find(x=>x.key===k);return g?`「${esc(g.key==='なし'?noteFmt().lack:g.c)}」${esc(g.sigs.join('・'))}`:esc(k);};
+ const draw=()=>{d.querySelector("ol").innerHTML=keys.map((k,i)=>`<li><span>${lab(k)}</span><button class="btn" data-u="${i}" ${i?'':'disabled'} aria-label="往前">↑</button><button class="btn" data-d="${i}" ${i<keys.length-1?'':'disabled'} aria-label="往後">↓</button></li>`).join("");
+  d.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const i=+b.dataset.u;[keys[i-1],keys[i]]=[keys[i],keys[i-1]];put();});
+  d.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const i=+b.dataset.d;[keys[i+1],keys[i]]=[keys[i],keys[i+1]];put();});
+  d.querySelector("#goPrev").textContent=draftFor(r);};
+ const put=()=>{state.grpOrd=state.grpOrd||{};state.grpOrd[r]=keys.slice();save();draw();};
+ const edited=state.notes&&state.notes[r]!==undefined&&String(state.notes[r]).trim()&&state.notes[r]!==draftFor(r);
+ d.innerHTML=`<h3 style="margin:0">第${r+1}字「${esc(c.base)}」各組讀法的先後</h3><p class="nfm">採用的讀法（底本字「${esc(c.base)}」）固定排第一；其餘各組用 ↑↓ 依你判斷的可能性排序。</p><ol class="golist"></ol>
+ <div class="nfv"><b>預覽</b><div id="goPrev" style="font-size:15px;margin-top:4px"></div></div>
+ ${edited?'<p class="nfm" style="color:var(--accent)">這一條的校勘記你手改過。新的順序要套用到表格，請按「套用並重生成這一條」。</p>':''}
+ <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="goAuto">回到自動排序</button><span style="flex:1"></span>${edited?'<button class="btn" id="goRegen">套用並重生成這一條</button>':''}<button class="btn go" id="goOk">完成</button></div>`;
+ document.body.appendChild(d);draw();
+ d.querySelector("#goAuto").onclick=()=>{if(state.grpOrd)delete state.grpOrd[r];save();draftFor(r);keys=_grpCache[r].rest.map(g=>g.key);draw();};
+ const rg=d.querySelector("#goRegen");if(rg)rg.onclick=()=>{if(state.notes)delete state.notes[r];save();d.close();};
+ d.querySelector("#goOk").onclick=()=>d.close();
+ d.addEventListener("close",()=>{d.remove();if(document.getElementById("compare").classList.contains("open"))renderCompare();});d.showModal();}
 function cdDialog(html){return new Promise(res=>{const d=document.createElement("dialog");d.className="cddlg";d.innerHTML=html;document.body.appendChild(d);
  d.addEventListener("close",()=>{const r=d.returnValue==="ok"?d:null;res(r);setTimeout(()=>d.remove(),0);});
  d.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>d.close(b.dataset.r));d.showModal();const f=d.querySelector("input[type=text]");if(f){f.focus();f.select();}});}
@@ -2586,6 +2613,9 @@ v0.9.0・資料只存在本機|v0.9.0・データはこの端末にのみ保存|
 ⚙ 格式設定|⚙ 書式設定|⚙ Format|⚙ Format|⚙ Format
 併用順序|並記順|Sigla order|Siglenfolge|Ordre des sigles
 與版本排列相同|版本の並びと同じ|Same as version order|Wie Versionsreihenfolge|Comme l’ordre des versions
+其餘各組|その他のグループ|Other groups|Weitere Gruppen|Autres groupes
+依併用順序|並記順に従う|By sigla order|Nach Siglenfolge|Selon l’ordre des sigles
+版本多者在前|版本の多い順|Most witnesses first|Meiste Zeugen zuerst|Plus de témoins d’abord
 考證札記|考証札記|Research notes|Forschungsnotizen|Notes de recherche
 ＋ 新專案|＋ 新規プロジェクト|＋ New project|＋ Neues Projekt|＋ Nouveau projet
 新增一個對勘專案（另一個文本）|新しい対勘プロジェクト（別の本文）を作成|Create a new collation project (another text)|Neues Kollationsprojekt anlegen (anderer Text)|Créer un nouveau projet de collation (autre texte)
@@ -3949,7 +3979,7 @@ function shiftIdx(at,delta){if(!delta)return;const del=delta<0?-delta:0;
  SIGS.forEach(([s])=>{const v=state.versions[s];if(!v)return;v.trans=mvKeys(v.trans);
   if(v.start!=null){const m=mp((v.start||1)-1);v.start=(m==null?at:m)+1;}
   (v.pages||[]).forEach(pg=>(pg.boxes||[]).forEach(b=>{if(b.anchor!=null&&b.anchor>=0){const m=mp(b.anchor);b.anchor=m==null?at:m;}}));});
- state.readings=mvKeys(state.readings);state.notes=mvKeys(state.notes);state.memos=mvKeys(state.memos);if(state.rowOn)state.rowOn=mvKeys(state.rowOn);
+ state.readings=mvKeys(state.readings);state.notes=mvKeys(state.notes);state.memos=mvKeys(state.memos);state.grpOrd=mvKeys(state.grpOrd);if(state.rowOn)state.rowOn=mvKeys(state.rowOn);
  (state.places||[]).forEach(p=>{if(p.a==null)return;const m=mp(p.a);p.a=m==null?at:m;const e=p.b<=at?p.b:(delta>0?p.b+delta:Math.max(at,p.b+delta));p.b=Math.max(p.a+1,e);});
  if(state.kd&&state.kd.segs){const ma=r=>{const m=mp(r);return m==null?at:m;};   // 區間端點
   const mb=b=>b<=at?b:(delta>0?b+delta:Math.max(at,b+delta));
