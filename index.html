@@ -84,6 +84,7 @@ dialog.nfdlg{width:min(720px,95vw)}.nfdlg .nfm{font-size:12.5px;color:var(--mute
 .nfdlg .nfp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 12px}.nfdlg .nfp label{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}.nfdlg .nfp label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .nfdlg .nfp span{grid-column:2;font-size:13px;color:var(--muted)}
 .nfdlg .nfg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin-bottom:10px}.nfdlg .nfg label{display:flex;align-items:center;gap:6px}.nfdlg .nfg select{font:inherit;font-size:14px;padding:2px 4px;border-radius:4px}
+.nfdlg .nfo{margin:2px 0 12px}.nfdlg .nfchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.nfdlg .nfchip{cursor:grab;padding:3px 10px;border:1px solid var(--accent);border-radius:6px;font-size:15px;background:var(--paper);user-select:none}.nfdlg .nfchip.ov{background:var(--accent);color:var(--paper)}.nfdlg .nfchips.same .nfchip{border-color:var(--line)}
 .nfdlg .nft{display:grid;gap:6px;font-size:14px}.nfdlg .nft label{display:grid;grid-template-columns:5.5em 1fr;align-items:center;gap:8px}.nfdlg .nft input{font:inherit;font-size:15px;padding:4px 8px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink)}
 .nfdlg .nfv{margin-top:10px;background:oklch(from var(--paper) calc(l - 0.03) c h);border-radius:8px;padding:8px 12px}.nfdlg .nfv ol{margin:6px 0 0;padding-left:1.2em;font-size:15px;line-height:1.7}.nfdlg .nfv li span{color:var(--muted);font-size:12.5px;margin-right:8px}
 dialog.memodlg{width:min(560px,94vw)}dialog.memodlg textarea{width:100%;min-height:150px;font:inherit;font-size:15px;line-height:1.7;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);box-sizing:border-box;resize:vertical}
@@ -2366,6 +2367,8 @@ function openNoteFmt(){document.getElementById("nfDlg")?.remove();const d=docume
   <label class="ck"><input type="checkbox" data-k="ref"${F.ref?" checked":""}>附「（参照第 N 字）」</label>
   <label class="ck"><input type="checkbox" data-k="listBase"${F.listBase?" checked":""}>也列出同底本的版本</label>
  </div>
+ <div class="nfo"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b style="font-size:14px">併用順序</b><label class="ck" style="font-size:14px"><input type="checkbox" id="nfOrdSame">與版本排列相同</label></div>
+  <div id="nfOrd" class="nfchips"></div><p class="nfm">拖曳略號，決定校勘記裡版本的先後；不影響分頁和對照表欄位的順序。</p></div>
  <div class="nft"><label>開頭<input data-k="prefix" value="${esc(F.prefix)}" placeholder="例：「{底本}」，"></label>
   <label>每組句式<input data-k="clause" value="${esc(F.clause)}" placeholder="例：{版本}作「{字}」"></label>
   <label>衍字句式<input data-k="ext" value="${esc(F.ext)}" placeholder="例：「{底本}」下，{版本}有「{衍}」"></label>
@@ -2376,14 +2379,19 @@ function openNoteFmt(){document.getElementById("nfDlg")?.remove();const d=docume
  const prev=()=>{const n=passageChars().length,out=[];let lack=0,ext=0;
   for(let r=0;r<n&&out.length<6;r++){const t=draftFor(r);if(!t)continue;const isL=/なし|無|脫|闕/.test(t)&&lack<1,isE=t.includes("下，")&&ext<1;if(out.length<3||isL||isE){out.push(`<li><span>第${r+1}字「${esc(passageChars()[r])}」</span>${esc(t)}</li>`);if(isL)lack++;if(isE)ext++;}}
   d.querySelector("#nfPrev").innerHTML=out.join("")||"<li>這個專案還沒有需要出校的條目。</li>";};
- const sync=()=>{const f=noteFmt();d.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;if(el.type==="checkbox")el.checked=!!f[k];else el.value=f[k];});d.querySelectorAll('input[name=nfp]').forEach(x=>x.checked=x.value===f.preset);prev();};
+ const ordUI=()=>{const box=d.querySelector("#nfOrd"),same=!(state.noteFmt&&Array.isArray(state.noteFmt.order)&&state.noteFmt.order.length);d.querySelector("#nfOrdSame").checked=same;
+  box.innerHTML=cmpOrder().map(x=>`<span class="nfchip" draggable="true" data-s="${esc(x)}">${esc(sigShort(x))}</span>`).join("");box.classList.toggle("same",same);
+  let dg=null;box.querySelectorAll(".nfchip").forEach(c=>{c.ondragstart=e=>{dg=c.dataset.s;e.dataTransfer.effectAllowed="move";};c.ondragover=e=>{e.preventDefault();c.classList.add("ov");};c.ondragleave=()=>c.classList.remove("ov");
+   c.ondrop=e=>{e.preventDefault();c.classList.remove("ov");const t=c.dataset.s;if(!dg||dg===t)return;const o=cmpOrder(),i=o.indexOf(dg);o.splice(i,1);const j=o.indexOf(t);o.splice(i<j?j+1:j,0,dg);state.noteFmt=Object.assign(noteFmt(),{order:o});save();ordUI();prev();};});};
+ d.querySelector("#nfOrdSame").onchange=e=>{const f=noteFmt();if(e.target.checked)delete f.order;else f.order=cmpOrder();state.noteFmt=f;save();ordUI();prev();};
+ const sync=()=>{const f=noteFmt();d.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;if(el.type==="checkbox")el.checked=!!f[k];else el.value=f[k];});d.querySelectorAll('input[name=nfp]').forEach(x=>x.checked=x.value===f.preset);ordUI();prev();};
  const put=(o)=>{state.noteFmt=Object.assign(noteFmt(),o);save();sync();if(document.getElementById("compare").classList.contains("open"))renderCompare();};
  d.querySelectorAll('input[name=nfp]').forEach(x=>x.onchange=()=>{const p=NOTE_FMT_PRESETS[x.value];put(p?{preset:x.value,listBase:p.listBase,prefix:p.prefix,clause:p.clause}:{preset:"custom"});});
  d.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k,txt=["prefix","clause","ext"].includes(k);
   el.addEventListener(txt?"input":"change",()=>{const o={[k]:el.type==="checkbox"?el.checked:el.value};if(["prefix","clause","listBase"].includes(k))o.preset="custom";state.noteFmt=Object.assign(noteFmt(),o);save();prev();if(!txt)sync();});
   if(txt)el.addEventListener("change",()=>{sync();if(document.getElementById("compare").classList.contains("open"))renderCompare();});});
  d.querySelector("#nfReset").onclick=()=>{state.noteFmt=Object.assign({},NOTE_FMT_DEF);save();sync();if(document.getElementById("compare").classList.contains("open"))renderCompare();};
- d.querySelector("#nfOk").onclick=()=>d.close();d.addEventListener("close",()=>{d.remove();if(document.getElementById("compare").classList.contains("open"))renderCompare();});
+ d.querySelector("#nfOk").onclick=()=>d.close();d.addEventListener("close",()=>{d.remove();{const c=document.getElementById("copyOrder");if(c)c.textContent="📋 "+cmpOrder().map(sigShort).join("・");}if(document.getElementById("compare").classList.contains("open"))renderCompare();});
  sync();d.showModal();}
 document.getElementById("noteFmtBtn").onclick=openNoteFmt;
 function cdDialog(html){return new Promise(res=>{const d=document.createElement("dialog");d.className="cddlg";d.innerHTML=html;document.body.appendChild(d);
@@ -2576,6 +2584,8 @@ v0.9.0・資料只存在本機|v0.9.0・データはこの端末にのみ保存|
 複製|複製|Duplicate|Duplizieren|Dupliquer
 札記欄|札記欄|Notes column|Notizspalte|Colonne des notes
 ⚙ 格式設定|⚙ 書式設定|⚙ Format|⚙ Format|⚙ Format
+併用順序|並記順|Sigla order|Siglenfolge|Ordre des sigles
+與版本排列相同|版本の並びと同じ|Same as version order|Wie Versionsreihenfolge|Comme l’ordre des versions
 考證札記|考証札記|Research notes|Forschungsnotizen|Notes de recherche
 ＋ 新專案|＋ 新規プロジェクト|＋ New project|＋ Neues Projekt|＋ Nouveau projet
 新增一個對勘專案（另一個文本）|新しい対勘プロジェクト（別の本文）を作成|Create a new collation project (another text)|Neues Kollationsprojekt anlegen (anderer Text)|Créer un nouveau projet de collation (autre texte)
@@ -3861,7 +3871,8 @@ document.getElementById("genVg").onclick=()=>{document.getElementById("genCmp").
   else if(e.shiftKey&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){vgAnStep(e.key==="ArrowRight"?1:-1);e.preventDefault();}
   else if(e.key==="ArrowRight"||e.key==="ArrowDown"){step(1);e.preventDefault();}else if(e.key==="ArrowLeft"||e.key==="ArrowUp"){step(-1);e.preventDefault();}},true);})();
 var showBrCol=true;
-function cmpOrder(){return SIGS.map(x=>x[0]);}
+function cmpOrder(){const all=SIGS.map(x=>x[0]),o=state.noteFmt&&state.noteFmt.order;   // 校勘記的併用順序：可在「格式設定」另訂，不影響分頁與欄位
+ if(!Array.isArray(o)||!o.length)return all;return o.filter(x=>all.includes(x)).concat(all.filter(x=>!o.includes(x)));}
 function exRestore(){const h=state.exHidden||{};["br","app","read","note","memo"].forEach(k=>{const on=!h[k];if(exShown(k)!==on){if(k==="br")showBrCol=on;else if(k==="app")showAppCol=on;else if(k==="read")showReadCol=on;else if(k==="memo")showMemoCol=on;else showNoteCol=on;const c=document.getElementById({br:"brColChk",app:"appColChk",read:"readColChk",note:"noteColChk",memo:"memoColChk"}[k]);if(c)c.checked=on;}});}
 function sigShort(s){return s==="大正"?"大":String(s).replace(/^\d+\.\s*/,"");}   // 講義格式：大正藏簡稱「大」
 (()=>{const b=document.getElementById("taishoBtn");if(b)b.onclick=taishoDlg;const c=document.getElementById("copyOrder");if(c)c.textContent="📋 "+cmpOrder().map(sigShort).join("・");})();
