@@ -80,6 +80,12 @@ table.mx td.tlack{background:repeating-linear-gradient(45deg,oklch(from var(--pa
 .memocell{min-width:150px;vertical-align:middle}.memocell textarea{width:100%;min-width:140px;box-sizing:border-box;font:inherit;font-size:13px;line-height:1.45;padding:3px 6px;border:1px solid var(--line);border-radius:4px;background:oklch(from var(--paper) calc(l + 0.02) c h);color:var(--ink);resize:vertical}.memocell textarea:placeholder-shown{opacity:.55}
 .memob{cursor:pointer;display:inline-flex;vertical-align:-3px;margin-left:2px;color:oklch(from var(--muted) l c h / .45)}.memob:hover{color:var(--accent)}.memob.has{color:var(--accent)}
 #magMemo.has{background:var(--accent);color:var(--paper)}
+dialog.nfdlg{width:min(720px,95vw)}.nfdlg .nfm{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.nfdlg .nfp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 12px}.nfdlg .nfp label{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}.nfdlg .nfp label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.nfdlg .nfp span{grid-column:2;font-size:13px;color:var(--muted)}
+.nfdlg .nfg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin-bottom:10px}.nfdlg .nfg label{display:flex;align-items:center;gap:6px}.nfdlg .nfg select{font:inherit;font-size:14px;padding:2px 4px;border-radius:4px}
+.nfdlg .nft{display:grid;gap:6px;font-size:14px}.nfdlg .nft label{display:grid;grid-template-columns:5.5em 1fr;align-items:center;gap:8px}.nfdlg .nft input{font:inherit;font-size:15px;padding:4px 8px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink)}
+.nfdlg .nfv{margin-top:10px;background:oklch(from var(--paper) calc(l - 0.03) c h);border-radius:8px;padding:8px 12px}.nfdlg .nfv ol{margin:6px 0 0;padding-left:1.2em;font-size:15px;line-height:1.7}.nfdlg .nfv li span{color:var(--muted);font-size:12.5px;margin-right:8px}
 dialog.memodlg{width:min(560px,94vw)}dialog.memodlg textarea{width:100%;min-height:150px;font:inherit;font-size:15px;line-height:1.7;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);box-sizing:border-box;resize:vertical}
 dialog.memodlg .mmeta{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
 dialog.memolist{width:min(760px,96vw)}dialog.memolist ol{list-style:none;margin:0;padding:0;max-height:62vh;overflow:auto}
@@ -901,6 +907,7 @@ body.tx-washi,body.tx-washi header{background-color:oklch(from var(--paper) calc
   <label style="font-size:13px" title="勾選：標為「異體字」的地方也寫進校勘記。不勾：異體字視同底本、不出校。各列可在校勘記欄用「異」鈕個別改"><input type="checkbox" id="varNoteChk">異體出校</label>
   <span class="cmenu"><button class="btn" data-cm="note">校勘記 ▾</button><span class="cmbody" id="cm_note">
    <button class="btn" id="copyOrder" title="點此複製併用順序，貼進校勘記再刪改">📋 剛・七・興・初・趙・再・毘・思・磧</button>
+   <button class="btn" id="noteFmtBtn" title="校勘記的句式、標點與用語：分組列出、只列異本、標出底本，或自訂">⚙ 格式設定</button>
    <button class="btn" id="noteRegen" title="全部校勘記欄以最新規則重生成（會捨棄手動修改）">↻ 草稿重生成</button>
    <button class="btn" id="typeMgr" title="新增或刪除自訂校勘類型">🏷 自訂類型</button>
    <button class="btn" id="taishoBtn" title="貼上 CBETA 複製的引文與 [n] 校勘註，顯示在「大正校勘」欄">📥 大正校勘</button>
@@ -1991,12 +1998,25 @@ function draftFor(r,forceVar){const vIn=forceVar||varIn(r);const ORDER=cmpOrder(
  ORDER.filter(vgIsBase).forEach(s=>{const rd=taishoReading(s,r,base);if(rd==null||rd===base)return;hasDiff=true;
   const g=groups.find(x=>x.key===rd)||groups.find(x=>x.c===rd);if(g)g.sigs.push(s+'★');else{groups.push({c:rd,key:rd,sigs:[s+'★']});}});
  const exG={},exO=[];ORDER.forEach(s=>{if(vgIsBase(s))return;const a=_ext[s]&&_ext[s][r];if(!a)return;const x=a.map(e=>e.c).join('');if(!exG[x]){exG[x]=[];exO.push(x);}exG[x].push(sigShort(s));});
- const exTxt=exO.map(x=>`「${base}」下，${exG[x].join('・')}有「${x}」`).join('；');   // 衍字
+ const F=noteFmt(),SJ=a=>{const t=a.join(F.sep);return F.ben?(t.endsWith('★')?t.slice(0,-1)+'本★':t+'本'):t;};
+ const exTxt=exO.map(x=>fmtFill(F.ext,{底本:base,版本:SJ(exG[x]),衍:x})).join(F.gsep);   // 衍字
  if(!hasDiff&&!exTxt)return '';                   // 各版皆同底本 → 不出校
  const bi=groups.findIndex(g=>g.key===base);      // 底本字那組（=預設採用）固定放最前
  if(bi>0){const g=groups.splice(bi,1)[0];groups.unshift(g);}
- const main=hasDiff?groups.map(g=>`「${g.c}」${g.sigs.join('・')}`).join('；'):'';
- return [main,exTxt].filter(Boolean).join('；')+'。（参照第'+(r+1)+'字）';}   // 句末加。＋参照字號
+ let main='';
+ if(hasDiff){const gs=F.listBase?groups:groups.filter(g=>g.key!==base);
+  const cl=gs.map(g=>{const lack=g.key==='なし';let t=F.clause;
+   if(lack&&F.lack==='無'&&t.includes('作「{字}」'))t=t.replace('作「{字}」','無');
+   return fmtFill(t,{字:lack?F.lack:g.c,版本:SJ(g.sigs),底本:base});});
+  main=fmtFill(F.prefix,{底本:base})+cl.join(F.gsep);}
+ return [main,exTxt].filter(Boolean).join(F.gsep)+F.end+(F.ref?'（参照第'+(r+1)+'字）':'');}
+const NOTE_FMT_PRESETS={
+ group:{name:'分組列出',listBase:true,prefix:'',clause:'「{字}」{版本}'},
+ only:{name:'只列異本',listBase:false,prefix:'',clause:'{版本}作「{字}」'},
+ base:{name:'標出底本',listBase:false,prefix:'「{底本}」，',clause:'{版本}作「{字}」'}};
+const NOTE_FMT_DEF={preset:'group',listBase:true,prefix:'',clause:'「{字}」{版本}',sep:'・',gsep:'；',ben:false,lack:'なし',ext:'「{底本}」下，{版本}有「{衍}」',end:'。',ref:true};
+function noteFmt(){return Object.assign({},NOTE_FMT_DEF,state.noteFmt||{});}
+function fmtFill(t,o){return String(t||'').replace(/\{(底本|字|版本|衍)\}/g,(m,k)=>o[k]!=null?o[k]:'');}   // 句末加。＋参照字號
 function taishoReading(s,r,base){const tr=getTrans(s,r);if(tr&&tr.t==='lack')return 'なし';if(tr&&tr.c)return tr.c;
  const e=(state.taishoApp||[]).find(x=>x.r===r&&(x.len||1)===1);if(e&&e.base&&e.base!==base)return e.base;return base;}
 function rebaseChar(r,oldc,newc){if(!oldc||!newc||oldc===newc)return;buildCov();
@@ -2332,6 +2352,40 @@ function openMemoList(){document.getElementById("memoListDlg")?.remove();const d
 document.getElementById("memoListBtn").onclick=openMemoList;document.getElementById("memoListBtn2").onclick=openMemoList;
 document.getElementById("magMemo").onclick=()=>{const r=magMemoRow();if(r==null){cdToast("這個框還沒對到底本字序，先設段落起點");return;}openMemo(r,active);};
 document.addEventListener("keydown",e=>{if((e.key==="n"||e.key==="N")&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector("dialog[open]")&&document.getElementById("mag").style.display==="block"){const r=magMemoRow();if(r!=null){e.preventDefault();openMemo(r,active);}}});
+function openNoteFmt(){document.getElementById("nfDlg")?.remove();const d=document.createElement("dialog");d.className="cddlg nfdlg";d.id="nfDlg";
+ const F=noteFmt(),O=(v,arr)=>arr.map(([k,t])=>`<option value="${esc(k)}"${k===v?" selected":""}>${t}</option>`).join("");
+ d.innerHTML=`<h3 style="margin:0 0 4px">校勘記格式</h3><p class="nfm">選一種格式，或在下方細調；預覽用的是這個專案的實際條目。設定跟著專案存，匯出校勘記、Word、PDF 也照這個格式。</p>
+ <div class="nfp" role="radiogroup">${Object.entries(NOTE_FMT_PRESETS).map(([k,v])=>`<label><input type="radio" name="nfp" value="${k}"${F.preset===k?" checked":""}><b>${v.name}</b><span>${esc(fmtFill(v.prefix,{底本:"志"}))}${esc(v.listBase?fmtFill(v.clause,{字:"志",版本:"剛・七"})+"；":"")}${esc(fmtFill(v.clause,{字:"誌",版本:"毘・思・磧"}))}</span></label>`).join("")}
+  <label><input type="radio" name="nfp" value="custom"${F.preset==="custom"?" checked":""}><b>自訂</b><span>自己排句式</span></label></div>
+ <div class="nfg">
+  <label>版本之間<select data-k="sep">${O(F.sep,[["・","・（剛・七）"],["、","、（剛、七）"],["，","，（剛，七）"],[" ","空格（剛 七）"],["","不加（剛七）"]])}</select></label>
+  <label>各組之間<select data-k="gsep">${O(F.gsep,[["；","；"],["，","，"],["。","。"],["　","全形空格"]])}</select></label>
+  <label>脫字寫作<select data-k="lack">${O(F.lack,[["なし","なし"],["無","無（某本無）"],["脫","脫"],["闕","闕"]])}</select></label>
+  <label>句末<select data-k="end">${O(F.end,[["。","。"],["","不加"]])}</select></label>
+  <label class="ck"><input type="checkbox" data-k="ben"${F.ben?" checked":""}>版本名後加「本」</label>
+  <label class="ck"><input type="checkbox" data-k="ref"${F.ref?" checked":""}>附「（参照第 N 字）」</label>
+  <label class="ck"><input type="checkbox" data-k="listBase"${F.listBase?" checked":""}>也列出同底本的版本</label>
+ </div>
+ <div class="nft"><label>開頭<input data-k="prefix" value="${esc(F.prefix)}" placeholder="例：「{底本}」，"></label>
+  <label>每組句式<input data-k="clause" value="${esc(F.clause)}" placeholder="例：{版本}作「{字}」"></label>
+  <label>衍字句式<input data-k="ext" value="${esc(F.ext)}" placeholder="例：「{底本}」下，{版本}有「{衍}」"></label>
+  <p class="nfm">可用代號：{底本} 底本字、{字} 該組的字、{版本} 版本略號、{衍} 多出的字。</p></div>
+ <div class="nfv"><b>預覽</b><ol id="nfPrev"></ol></div>
+ <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="nfReset">回到預設</button><span style="flex:1"></span><span class="nfm" style="align-self:center">已手改過的條目不會變；要全部套用新格式，請按「草稿重生成」。</span><button class="btn go" id="nfOk">完成</button></div>`;
+ document.body.appendChild(d);
+ const prev=()=>{const n=passageChars().length,out=[];let lack=0,ext=0;
+  for(let r=0;r<n&&out.length<6;r++){const t=draftFor(r);if(!t)continue;const isL=/なし|無|脫|闕/.test(t)&&lack<1,isE=t.includes("下，")&&ext<1;if(out.length<3||isL||isE){out.push(`<li><span>第${r+1}字「${esc(passageChars()[r])}」</span>${esc(t)}</li>`);if(isL)lack++;if(isE)ext++;}}
+  d.querySelector("#nfPrev").innerHTML=out.join("")||"<li>這個專案還沒有需要出校的條目。</li>";};
+ const sync=()=>{const f=noteFmt();d.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k;if(el.type==="checkbox")el.checked=!!f[k];else el.value=f[k];});d.querySelectorAll('input[name=nfp]').forEach(x=>x.checked=x.value===f.preset);prev();};
+ const put=(o)=>{state.noteFmt=Object.assign(noteFmt(),o);save();sync();if(document.getElementById("compare").classList.contains("open"))renderCompare();};
+ d.querySelectorAll('input[name=nfp]').forEach(x=>x.onchange=()=>{const p=NOTE_FMT_PRESETS[x.value];put(p?{preset:x.value,listBase:p.listBase,prefix:p.prefix,clause:p.clause}:{preset:"custom"});});
+ d.querySelectorAll("[data-k]").forEach(el=>{const k=el.dataset.k,txt=["prefix","clause","ext"].includes(k);
+  el.addEventListener(txt?"input":"change",()=>{const o={[k]:el.type==="checkbox"?el.checked:el.value};if(["prefix","clause","listBase"].includes(k))o.preset="custom";state.noteFmt=Object.assign(noteFmt(),o);save();prev();if(!txt)sync();});
+  if(txt)el.addEventListener("change",()=>{sync();if(document.getElementById("compare").classList.contains("open"))renderCompare();});});
+ d.querySelector("#nfReset").onclick=()=>{state.noteFmt=Object.assign({},NOTE_FMT_DEF);save();sync();if(document.getElementById("compare").classList.contains("open"))renderCompare();};
+ d.querySelector("#nfOk").onclick=()=>d.close();d.addEventListener("close",()=>{d.remove();if(document.getElementById("compare").classList.contains("open"))renderCompare();});
+ sync();d.showModal();}
+document.getElementById("noteFmtBtn").onclick=openNoteFmt;
 function cdDialog(html){return new Promise(res=>{const d=document.createElement("dialog");d.className="cddlg";d.innerHTML=html;document.body.appendChild(d);
  d.addEventListener("close",()=>{const r=d.returnValue==="ok"?d:null;res(r);setTimeout(()=>d.remove(),0);});
  d.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>d.close(b.dataset.r));d.showModal();const f=d.querySelector("input[type=text]");if(f){f.focus();f.select();}});}
@@ -2521,6 +2575,7 @@ v0.9.0・資料只存在本機|v0.9.0・データはこの端末にのみ保存|
 切換不同文本的對勘專案|対勘プロジェクトを切り替え|Switch collation project|Kollationsprojekt wechseln|Changer de projet de collation
 複製|複製|Duplicate|Duplizieren|Dupliquer
 札記欄|札記欄|Notes column|Notizspalte|Colonne des notes
+⚙ 格式設定|⚙ 書式設定|⚙ Format|⚙ Format|⚙ Format
 考證札記|考証札記|Research notes|Forschungsnotizen|Notes de recherche
 ＋ 新專案|＋ 新規プロジェクト|＋ New project|＋ Neues Projekt|＋ Nouveau projet
 新增一個對勘專案（另一個文本）|新しい対勘プロジェクト（別の本文）を作成|Create a new collation project (another text)|Neues Kollationsprojekt anlegen (anderer Text)|Créer un nouveau projet de collation (autre texte)
